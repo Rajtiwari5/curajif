@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Users, DollarSign, BookOpen, Rocket, Briefcase, Network, ArrowRight } from "lucide-react"
@@ -5,6 +6,7 @@ import { Users, DollarSign, BookOpen, Rocket, Briefcase, Network, ArrowRight } f
 export default function Programs() {
   const programs = [
     {
+      slug: "accelerator",
       icon: Rocket,
       title: "Accelerator Program",
       description:
@@ -12,30 +14,35 @@ export default function Programs() {
       features: ["Weekly mentor sessions", "Seed funding up to $50K", "Demo day presentation"],
     },
     {
+      slug: "mentorship",
       icon: Users,
       title: "Mentorship Network",
       description: "Connect with industry experts and successful entrepreneurs who provide guidance and support.",
       features: ["1-on-1 mentoring", "Industry expertise", "Network access"],
     },
     {
+      slug: "funding",
       icon: DollarSign,
       title: "Funding Support",
       description: "Access to various funding opportunities including grants, angel investors, and venture capital.",
       features: ["Grant applications", "Investor introductions", "Pitch preparation"],
     },
     {
+      slug: "workshops",
       icon: BookOpen,
       title: "Workshops & Training",
       description: "Regular educational sessions covering essential business skills and industry knowledge.",
       features: ["Business development", "Marketing strategies", "Legal compliance"],
     },
     {
+      slug: "co-working",
       icon: Briefcase,
       title: "Co-working Space",
       description: "Modern workspace with all amenities to help your team collaborate and grow.",
       features: ["24/7 access", "Meeting rooms", "High-speed internet"],
     },
     {
+      slug: "alumni",
       icon: Network,
       title: "Alumni Network",
       description: "Join a thriving community of successful entrepreneurs and continue learning from peers.",
@@ -75,13 +82,15 @@ export default function Programs() {
                     </li>
                   ))}
                 </ul>
-                <Button
-                  variant="outline"
-                  className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600"
-                >
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                <Link href={`/programs/${program.slug}`} className="w-full block">
+                  <Button
+                    variant="outline"
+                    className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600"
+                  >
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           ))}
