@@ -28,7 +28,7 @@ export default function ContactForm() {
         <Card className="w-full max-w-md text-center">
           <CardContent className="p-8">
             <CheckCircle className="h-16 w-16 text-green-600 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Message Sent!</h3>
+            <h3 className="text-2xl font-bold text-navy-800 mb-2">Message Sent!</h3>
             <p className="text-gray-600">Thank you for reaching out. We'll get back to you within 24 hours.</p>
           </CardContent>
         </Card>
@@ -40,7 +40,7 @@ export default function ContactForm() {
     <div className="bg-gray-50 p-8 lg:p-12">
       <Card className="w-full max-w-2xl mx-auto">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-gray-900">Send us a Message</CardTitle>
+          <CardTitle className="text-2xl font-bold text-navy-800">Send us a Message</CardTitle>
           <p className="text-gray-600">Fill out the form below and we'll get back to you as soon as possible.</p>
         </CardHeader>
         <CardContent>

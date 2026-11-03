@@ -63,7 +63,7 @@ export default function FacilitiesGrid() {
 
   const getCategoryColor = (category: string) => {
     const colors = {
-      Workspace: "bg-blue-100 text-blue-800",
+      Workspace: "bg-navy-50 text-navy-800",
       Private: "bg-green-100 text-green-800",
       Meeting: "bg-purple-100 text-purple-800",
       Technology: "bg-orange-100 text-orange-800",
@@ -77,7 +77,7 @@ export default function FacilitiesGrid() {
     <section className="py-16 md:py-24 bg-gray-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Explore Our Spaces</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Explore Our Spaces</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             From collaborative workspaces to specialized labs, discover the facilities that will help your startup
             thrive
@@ -108,7 +108,7 @@ export default function FacilitiesGrid() {
               </div>
 
               <CardContent className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{facility.name}</h3>
+                <h3 className="text-xl font-semibold text-navy-800 mb-2">{facility.name}</h3>
                 <p className="text-gray-600 mb-4">{facility.description}</p>
 
                 <div className="mb-4">
@@ -119,7 +119,7 @@ export default function FacilitiesGrid() {
                 </div>
 
                 <div>
-                  <h4 className="font-medium text-gray-900 mb-2">Features:</h4>
+                  <h4 className="font-medium text-navy-800 mb-2">Features:</h4>
                   <div className="flex flex-wrap gap-1">
                     {facility.features.map((feature, featureIndex) => (
                       <Badge key={featureIndex} variant="outline" className="text-xs">

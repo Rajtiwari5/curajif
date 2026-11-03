@@ -1,3 +1,5 @@
+"use client"
+
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
@@ -253,7 +255,7 @@ export default function TeamGrid() {
   return (
     <div>
       <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Expert Team</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Our Expert Team</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Meet the experienced professionals who guide and support our entrepreneurs
           </p>
@@ -287,7 +289,7 @@ export default function TeamGrid() {
                             {member.department}
                           </Badge>
                           <h3
-                            className="text-xl font-semibold text-gray-900 mb-1 cursor-pointer hover:underline"
+                            className="text-xl font-semibold text-navy-800 mb-1 cursor-pointer hover:underline"
                             onClick={e => {
                               e.stopPropagation();
                               setShowTitleDef(member.role)
@@ -296,11 +298,11 @@ export default function TeamGrid() {
                           >
                             {member.name}
                           </h3>
-                          <p className="text-blue-600 font-medium mb-3">{member.role}</p>
+                          <p className="text-navy-700 font-medium mb-3">{member.role}</p>
                         </div>
                         <p className="text-gray-600 text-sm mb-4 line-clamp-3 min-h-[60px]">{member.bio}</p>
                         <div className="mb-4 mt-auto">
-                          <div className="text-sm font-medium text-gray-900 mb-2">Expertise:</div>
+                          <div className="text-sm font-medium text-navy-800 mb-2">Expertise:</div>
                           <div className="flex flex-wrap gap-1 justify-center">
                             {member.expertise?.map((skill, skillIndex) => (
                               <Badge key={skillIndex} variant="outline" className="text-xs">
@@ -360,7 +362,7 @@ export default function TeamGrid() {
                             {member.department}
                           </Badge>
                           <h3
-                            className="text-xl font-semibold text-gray-900 mb-1 cursor-pointer hover:underline"
+                            className="text-xl font-semibold text-navy-800 mb-1 cursor-pointer hover:underline"
                             onClick={e => {
                               e.stopPropagation();
                               setShowTitleDef(member.role)
@@ -369,11 +371,11 @@ export default function TeamGrid() {
                           >
                             {member.name}
                           </h3>
-                          <p className="text-blue-600 font-medium mb-3">{member.role}</p>
+                          <p className="text-navy-700 font-medium mb-3">{member.role}</p>
                         </div>
                         <p className="text-gray-600 text-sm mb-4 line-clamp-3 min-h-[60px]">{member.bio}</p>
                         <div className="mb-4 mt-auto">
-                          <div className="text-sm font-medium text-gray-900 mb-2">Expertise:</div>
+                          <div className="text-sm font-medium text-navy-800 mb-2">Expertise:</div>
                           <div className="flex flex-wrap gap-1 justify-center">
                             {member.expertise?.map((skill, skillIndex) => (
                               <Badge key={skillIndex} variant="outline" className="text-xs">
@@ -433,7 +435,7 @@ export default function TeamGrid() {
                             {member.department}
                           </Badge>
                           <h3
-                            className="text-xl font-semibold text-gray-900 mb-1 cursor-pointer hover:underline"
+                            className="text-xl font-semibold text-navy-800 mb-1 cursor-pointer hover:underline"
                             onClick={e => {
                               e.stopPropagation();
                               setShowTitleDef(member.role)
@@ -442,11 +444,11 @@ export default function TeamGrid() {
                           >
                             {member.name}
                           </h3>
-                          <p className="text-blue-600 font-medium mb-3">{member.role}</p>
+                          <p className="text-navy-700 font-medium mb-3">{member.role}</p>
                         </div>
                         <p className="text-gray-600 text-sm mb-4 line-clamp-3 min-h-[60px]">{member.bio}</p>
                         <div className="mb-4 mt-auto">
-                          <div className="text-sm font-medium text-gray-900 mb-2">Expertise:</div>
+                          <div className="text-sm font-medium text-navy-800 mb-2">Expertise:</div>
                           <div className="flex flex-wrap gap-1 justify-center">
                             {member.expertise?.map((skill, skillIndex) => (
                               <Badge key={skillIndex} variant="outline" className="text-xs">
@@ -495,7 +497,7 @@ export default function TeamGrid() {
               />
               <p className="text-gray-600 mb-4">{selectedMember.bio}</p>
               <div className="mb-4">
-                <div className="text-sm font-medium text-gray-900 mb-2">Expertise:</div>
+                <div className="text-sm font-medium text-navy-800 mb-2">Expertise:</div>
                 <div className="flex flex-wrap gap-1 justify-center">
                   {selectedMember.expertise?.map((skill, skillIndex) => (
                     <Badge key={skillIndex} variant="outline" className="text-xs">

@@ -43,7 +43,7 @@ export default function BusinessIdeaPage() {
                 <div
                   key={step}
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                    step <= currentStep ? "bg-blue-600 text-white" : "bg-gray-200 text-gray-600"
+                    step <= currentStep ? "bg-navy-700 text-white" : "bg-gray-200 text-gray-600"
                   }`}
                 >
                   {step}
@@ -53,7 +53,7 @@ export default function BusinessIdeaPage() {
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+              className="bg-navy-700 h-2 rounded-full transition-all duration-300"
               style={{ width: `${(currentStep / totalSteps) * 100}%` }}
             ></div>
           </div>
@@ -62,7 +62,7 @@ export default function BusinessIdeaPage() {
         <form className="space-y-6">
           {currentStep === 1 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-blue-600 mb-6">Basic Information</h3>
+              <h3 className="text-xl font-semibold text-navy-700 mb-6">Basic Information</h3>
 
               <PaperFormField label="Select University" required>
                 <PaperSelect name="university" required>
@@ -135,7 +135,7 @@ export default function BusinessIdeaPage() {
 
           {currentStep === 2 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-blue-600 mb-6">Business Details</h3>
+              <h3 className="text-xl font-semibold text-navy-700 mb-6">Business Details</h3>
 
               <PaperFormField label="Name of Business/Idea" required>
                 <PaperInput type="text" name="business_name" required />
@@ -181,7 +181,7 @@ export default function BusinessIdeaPage() {
 
           {currentStep === 3 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-blue-600 mb-6">Requirements & Submission</h3>
+              <h3 className="text-xl font-semibold text-navy-700 mb-6">Requirements & Submission</h3>
 
               <PaperFormField label="I am looking for:">
                 <div className="space-y-3">
@@ -209,7 +209,7 @@ export default function BusinessIdeaPage() {
                 <input
                   type="file"
                   name="file_upload"
-                  className="w-full border-2 border-gray-300 p-2 focus:border-blue-600 focus:outline-none"
+                  className="w-full border-2 border-gray-300 p-2 focus:border-navy-700 focus:outline-none"
                 />
               </PaperFormField>
 

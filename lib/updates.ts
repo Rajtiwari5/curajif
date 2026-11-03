@@ -122,3 +122,51 @@ export function formatDate(iso: string) {
 export function isOpen(u: Update, now = new Date()) {
   return !!u.deadline && new Date(u.deadline + "T23:59:59+05:30") >= now
 }
+
+// ---------------------------------------------------------------------------
+// Supporting facts referenced in @curaj_ifs posts, used on inner pages.
+// ---------------------------------------------------------------------------
+
+export const leadership = [
+  {
+    name: "Dr. Akhil Agrawal",
+    role: "In-charge, CURAJ Incubation Foundation",
+    detail: "Head, Department of Microbiology, CURAJ",
+    image: "/img21.jpg",
+  },
+  {
+    name: "Mr. Krishan Pal Jadon",
+    role: "CEO, CIF@CURAJ",
+    detail: "Leads day-to-day incubation operations",
+    image: null,
+  },
+]
+
+export const ecosystemPartners = [
+  { name: "BIRAC", full: "Biotechnology Industry Research Assistance Council", note: "Supports our E-YUVA Centre, fellowships and hiring", logo: "/birac.png" },
+  { name: "DBT", full: "Department of Biotechnology, Govt. of India", note: "Parent department for BIRAC's E-YUVA scheme", logo: "/MST.png" },
+  { name: "DST NIDHI-iTBI", full: "Department of Science & Technology", note: "NIDHI-supported incubation ecosystem", logo: "/Ministry_of_Science_and_Technology_India.svg" },
+  { name: "VIBRANT Programme", full: "Regional innovation outreach", note: "Design Thinking Workshops and E-YUVA sensitisation sessions", logo: null },
+]
+
+export const milestones = [
+  { year: "2022", text: "CIF@CURAJ begins innovation, startup and entrepreneurship sessions across campus." },
+  { year: "2023–24", text: "CURAJ Incubation Foundation set up as a Section 8 company to run a full-fledged incubation centre." },
+  { year: "2024", text: "Hosted NSSE-2024, the National Symposium on Startup & Entrepreneurship." },
+  { year: "Sep 2026", text: "Joined BIRAC's 4th National Call meeting for E-YUVA; supported SIH 2026 student teams." },
+  { year: "Oct 2026", text: "Opened E-YUVA & Innovation Fellowships, ran proposal-writing and sensitisation workshops; Team Decoders placed 2nd Runner-Up at HackerWrath 3.0." },
+  { year: "Nov 2026", text: "Recruiting the team for the BIRAC-supported E-YUVA Centre." },
+]
+
+export const fellowships = [
+  {
+    name: "E-YUVA Fellowship",
+    audience: "Undergraduate students (life sciences)",
+    perks: ["₹7,500 quarterly stipend per student", "Up to ₹2.5 lakh annual research grant per team", "Up to 25 fellows per centre", "12-month fellowship"],
+  },
+  {
+    name: "Innovation Fellowship",
+    audience: "PG, PhD & post-doctoral researchers",
+    perks: ["₹30,000/month for PG fellows", "₹50,000/month for post-doctoral fellows", "Research grant of ₹3–5 lakh per year", "3 fellows at a time · 18 months"],
+  },
+]

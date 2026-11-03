@@ -39,7 +39,7 @@ export default function TeamValues() {
     <section className="py-16 md:py-24 bg-gray-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Drives Us</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">What Drives Us</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             The core values that guide our team in supporting entrepreneurs and building successful startups
           </p>
@@ -49,10 +49,10 @@ export default function TeamValues() {
           {values.map((value, index) => (
             <Card key={index} className="text-center hover:shadow-lg transition-shadow bg-white">
               <CardContent className="p-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="h-8 w-8 text-blue-600" />
+                <div className="w-16 h-16 bg-navy-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <value.icon className="h-8 w-8 text-navy-700" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{value.title}</h3>
+                <h3 className="text-xl font-semibold text-navy-800 mb-3">{value.title}</h3>
                 <p className="text-gray-600">{value.description}</p>
               </CardContent>
             </Card>

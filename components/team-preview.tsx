@@ -30,7 +30,7 @@ export default function TeamPreview() {
     <section className="py-16 md:py-24 bg-gray-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Meet Our Leadership</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Meet Our Leadership</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Our experienced team brings together decades of entrepreneurial expertise and industry knowledge
           </p>
@@ -48,8 +48,8 @@ export default function TeamPreview() {
                   className="object-cover"
                   />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{member.name}</h3>
-                <p className="text-blue-600 font-medium mb-3">{member.role}</p>
+                <h3 className="text-xl font-semibold text-navy-800 mb-2">{member.name}</h3>
+                <p className="text-navy-700 font-medium mb-3">{member.role}</p>
                 <p className="text-gray-600 text-sm flex-1">{member.bio}</p>
               </CardContent>
             </Card>

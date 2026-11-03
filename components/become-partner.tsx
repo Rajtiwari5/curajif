@@ -31,7 +31,7 @@ export default function BecomePartner() {
     <section className="py-16 md:py-24">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Become a Partner</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Become a Partner</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Join our ecosystem and help shape the future of innovation and entrepreneurship
           </p>
@@ -42,12 +42,12 @@ export default function BecomePartner() {
           {partnershipTypes.map((type, index) => (
             <Card key={index} className="hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{type.title}</h3>
+                <h3 className="text-xl font-semibold text-navy-800 mb-3">{type.title}</h3>
                 <p className="text-gray-600 mb-4">{type.description}</p>
                 <ul className="space-y-2">
                   {type.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center text-sm text-gray-600">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2" />
+                      <div className="w-1.5 h-1.5 bg-navy-700 rounded-full mr-2" />
                       {feature}
                     </li>
                   ))}
@@ -60,7 +60,7 @@ export default function BecomePartner() {
         {/* Contact Section */}
         <div className="bg-gray-50 rounded-lg p-8">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">Ready to Partner with Us?</h3>
+            <h3 className="text-2xl font-bold text-navy-800 mb-4">Ready to Partner with Us?</h3>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Get in touch with our partnerships team to explore collaboration opportunities and discuss how we can work
               together.
@@ -69,24 +69,24 @@ export default function BecomePartner() {
 
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Mail className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-navy-50 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <Mail className="h-6 w-6 text-navy-700" />
               </div>
-              <h4 className="font-semibold text-gray-900 mb-1">Email Us</h4>
-              <p className="text-sm text-gray-600">partnerships@uniincubator.edu</p>
+              <h4 className="font-semibold text-navy-800 mb-1">Email Us</h4>
+              <p className="text-sm text-gray-600">contact@curajif.in</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Phone className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-navy-50 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <Phone className="h-6 w-6 text-navy-700" />
               </div>
-              <h4 className="font-semibold text-gray-900 mb-1">Call Us</h4>
-              <p className="text-sm text-gray-600">+1 (555) 123-4567</p>
+              <h4 className="font-semibold text-navy-800 mb-1">Call Us</h4>
+              <p className="text-sm text-gray-600">+91 88906 32934</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Calendar className="h-6 w-6 text-blue-600" />
+              <div className="w-12 h-12 bg-navy-50 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <Calendar className="h-6 w-6 text-navy-700" />
               </div>
-              <h4 className="font-semibold text-gray-900 mb-1">Schedule Meeting</h4>
+              <h4 className="font-semibold text-navy-800 mb-1">Schedule Meeting</h4>
               <p className="text-sm text-gray-600">Book a consultation</p>
             </div>
           </div>

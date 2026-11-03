@@ -114,32 +114,32 @@ export default async function ProgramDetail({
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 md:py-24 overflow-hidden">
-          <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-200 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+        <section className="relative bg-gradient-to-br from-navy-50 via-white to-navy-50 py-16 md:py-24 overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-navy-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-navy-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
           
           <div className="container px-4 mx-auto max-w-6xl relative z-10">
-            <Link href="/programs" className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 mb-8 transition-colors bg-blue-50/80 px-3 py-1.5 rounded-full border border-blue-100">
+            <Link href="/programs" className="inline-flex items-center text-sm font-medium text-navy-700 hover:text-navy-800 mb-8 transition-colors bg-navy-50/80 px-3 py-1.5 rounded-full border border-navy-50">
               <ArrowLeft className="mr-2 h-4 w-4" />
               All Programs
             </Link>
             
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
-                <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center px-3 py-1 rounded-full bg-navy-50 text-navy-800 text-xs font-semibold uppercase tracking-wider mb-2">
                   Program Category
                 </div>
                 <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-200">
+                  <div className="w-16 h-16 bg-navy-700 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-200">
                     <Icon className="h-8 w-8" />
                   </div>
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">{program.title}</h1>
+                  <h1 className="text-4xl md:text-5xl font-extrabold text-navy-800 tracking-tight">{program.title}</h1>
                 </div>
                 <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
                   {program.description}
                 </p>
                 <div className="pt-4 flex gap-4">
-                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow-md" asChild>
+                  <Button size="lg" className="bg-navy-700 hover:bg-navy-800 text-white shadow-md" asChild>
                     <Link href="/contact">Apply Now <ArrowRight className="ml-2 h-4 w-4" /></Link>
                   </Button>
                 </div>
@@ -166,13 +166,13 @@ export default async function ProgramDetail({
               {program.stats.map((stat, idx) => {
                 const StatIcon = stat.icon;
                 return (
-                  <div key={idx} className="flex items-center space-x-4 p-4 rounded-2xl bg-gray-50 border border-gray-100 transition-colors hover:bg-blue-50">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-blue-600">
+                  <div key={idx} className="flex items-center space-x-4 p-4 rounded-2xl bg-gray-50 border border-gray-100 transition-colors hover:bg-navy-50">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-navy-700">
                       <StatIcon className="h-6 w-6" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-500">{stat.label}</p>
-                      <p className="text-lg font-bold text-gray-900">{stat.value}</p>
+                      <p className="text-lg font-bold text-navy-800">{stat.value}</p>
                     </div>
                   </div>
                 )
@@ -187,8 +187,8 @@ export default async function ProgramDetail({
             <div className="grid lg:grid-cols-12 gap-16">
               <div className="lg:col-span-7 space-y-8">
                 <div>
-                  <h2 className="text-3xl font-bold mb-6 text-gray-900 flex items-center">
-                    <div className="w-2 h-8 bg-blue-600 rounded-full mr-4"></div>
+                  <h2 className="text-3xl font-bold mb-6 text-navy-800 flex items-center">
+                    <div className="w-2 h-8 bg-navy-700 rounded-full mr-4"></div>
                     About the Program
                   </h2>
                   <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
@@ -199,14 +199,14 @@ export default async function ProgramDetail({
               
               <div className="lg:col-span-5">
                 <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 shadow-sm sticky top-24">
-                  <h3 className="text-2xl font-bold mb-6 text-gray-900">What You'll Get</h3>
+                  <h3 className="text-2xl font-bold mb-6 text-navy-800">What You'll Get</h3>
                   <div className="space-y-4">
                     {program.features.map((feature, index) => (
                       <div key={index} className="flex items-start group">
-                        <div className="mt-1 bg-blue-100 rounded-full p-1 group-hover:bg-blue-600 group-hover:text-white transition-colors text-blue-600 mr-4 flex-shrink-0">
+                        <div className="mt-1 bg-navy-50 rounded-full p-1 group-hover:bg-navy-700 group-hover:text-white transition-colors text-navy-700 mr-4 flex-shrink-0">
                           <CheckCircle2 className="h-4 w-4" />
                         </div>
-                        <span className="font-medium text-gray-700 group-hover:text-gray-900 transition-colors">{feature}</span>
+                        <span className="font-medium text-gray-700 group-hover:text-navy-800 transition-colors">{feature}</span>
                       </div>
                     ))}
                   </div>
@@ -218,12 +218,12 @@ export default async function ProgramDetail({
 
         {/* CTA Section */}
         <section className="py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-blue-600"></div>
+          <div className="absolute inset-0 bg-navy-700"></div>
           {/* <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20"></div>
            */}
           <div className="container px-4 relative z-10 max-w-4xl mx-auto text-center">
             <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-6">Ready to accelerate your journey?</h3>
-            <p className="text-blue-100 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="text-navy-50 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed">
               Don't miss the opportunity to join the {program.title.toLowerCase()} and take your startup to the next level with our expert guidance.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4">

@@ -13,7 +13,7 @@ export function PaperForm({ children, title }: PaperFormProps) {
         <div className="bg-white shadow-lg border border-gray-200 min-h-[11in] p-12 relative">
           {/* Paper texture overlay */}
           <div className="absolute inset-0 opacity-5 pointer-events-none">
-            <div className="w-full h-full bg-gradient-to-br from-blue-50 to-transparent"></div>
+            <div className="w-full h-full bg-gradient-to-br from-navy-50 to-transparent"></div>
           </div>
 
           {/* Red margin line */}
@@ -26,7 +26,7 @@ export function PaperForm({ children, title }: PaperFormProps) {
 
           <div className="relative z-10 ml-8">
             {title && (
-              <div className="text-center mb-8 pb-4 border-b-2 border-blue-600">
+              <div className="text-center mb-8 pb-4 border-b-2 border-navy-700">
                 <h1 className="text-2xl font-bold text-gray-800 tracking-wide">{title}</h1>
               </div>
             )}
@@ -65,7 +65,7 @@ export function PaperFormField({
 export function PaperInput({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-gray-900 placeholder-gray-500 focus:border-blue-600 focus:outline-none focus:ring-0 ${className}`}
+      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-navy-800 placeholder-gray-500 focus:border-navy-700 focus:outline-none focus:ring-0 ${className}`}
       {...props}
     />
   )
@@ -74,7 +74,7 @@ export function PaperInput({ className = "", ...props }: React.InputHTMLAttribut
 export function PaperTextarea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
-      className={`w-full border-2 border-gray-300 bg-transparent px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-blue-600 focus:outline-none focus:ring-0 resize-none ${className}`}
+      className={`w-full border-2 border-gray-300 bg-transparent px-3 py-2 text-navy-800 placeholder-gray-500 focus:border-navy-700 focus:outline-none focus:ring-0 resize-none ${className}`}
       {...props}
     />
   )
@@ -83,7 +83,7 @@ export function PaperTextarea({ className = "", ...props }: React.TextareaHTMLAt
 export function PaperSelect({ className = "", children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
-      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-0 ${className}`}
+      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-navy-800 focus:border-navy-700 focus:outline-none focus:ring-0 ${className}`}
       {...props}
     >
       {children}
@@ -100,7 +100,7 @@ export function PaperCheckbox({
     <label className={`flex items-center space-x-2 text-sm text-gray-700 ${className}`}>
       <input
         type="checkbox"
-        className="w-4 h-4 border-2 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+        className="w-4 h-4 border-2 border-gray-300 rounded focus:ring-navy-600 focus:ring-2"
         {...props}
       />
       {label && <span>{label}</span>}
@@ -115,7 +115,7 @@ export function PaperRadio({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) {
   return (
     <label className={`flex items-center space-x-2 text-sm text-gray-700 ${className}`}>
-      <input type="radio" className="w-4 h-4 border-2 border-gray-300 focus:ring-blue-500 focus:ring-2" {...props} />
+      <input type="radio" className="w-4 h-4 border-2 border-gray-300 focus:ring-navy-600 focus:ring-2" {...props} />
       {label && <span>{label}</span>}
     </label>
   )
@@ -124,7 +124,7 @@ export function PaperRadio({
 export function PaperButton({ className = "", children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`bg-blue-600 text-white px-8 py-3 font-medium tracking-wide hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors ${className}`}
+      className={`bg-navy-700 text-white px-8 py-3 font-medium tracking-wide hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 transition-colors ${className}`}
       {...props}
     >
       {children}

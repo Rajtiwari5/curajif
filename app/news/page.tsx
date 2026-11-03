@@ -1,6 +1,6 @@
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import NewsHero from "@/components/news-hero"
+import PageHero from "@/components/page-hero"
 import NewsGrid from "@/components/news-grid"
 import Opportunities from "@/components/opportunities"
 import InstagramFeed from "@/components/instagram-feed"
@@ -10,7 +10,15 @@ export default function NewsPage() {
     <div className="min-h-screen bg-white">
       <Header />
       <main>
-        <NewsHero />
+        <PageHero
+          eyebrow="News & events"
+          title="Latest from"
+          highlight="CIF@CURAJ"
+          description="Workshops, fellowships, hackathon wins and announcements — updated from our Instagram."
+          image="/img11.jpg"
+          imageAlt="CURAJ auditorium during an innovation event"
+          crumbs={[{ href: "/news", label: "News" }]}
+        />
         <NewsGrid />
         <Opportunities />
         <InstagramFeed />

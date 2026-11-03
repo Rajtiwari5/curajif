@@ -5,20 +5,20 @@ export default function Stats() {
   const stats = [
     {
       icon: Building,
-      label: "Startups Launched",
-      value: "20+",
+      label: "Startups Incubated",
+      value: "52+",
       description: "Successfully incubated companies",
     },
     {
       icon: TrendingUp,
       label: "Success Rate",
-      value: "85%",
+      value: "83%",
       description: "Startups still operating after 3 years",
     },
     {
       icon: DollarSign,
-      label: "Total Funding",
-      value: "₹5.3Cr+",
+      label: "Funding Facilitated",
+      value: "₹7.95Cr+",
       description: "Raised by our portfolio companies",
     },
     {
@@ -42,10 +42,10 @@ export default function Stats() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-blue-50">
+    <section className="py-16 md:py-24 bg-navy-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Impact by Numbers</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Our Impact by Numbers</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Over a decade of fostering innovation and entrepreneurship
           </p>
@@ -55,11 +55,11 @@ export default function Stats() {
           {stats.map((stat, index) => (
             <Card key={index} className="text-center hover:shadow-lg transition-shadow bg-white">
               <CardContent className="p-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="h-8 w-8 text-blue-600" />
+                <div className="w-16 h-16 bg-navy-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <stat.icon className="h-8 w-8 text-navy-700" />
                 </div>
-                <div className="text-3xl font-bold text-gray-900 mb-2">{stat.value}</div>
-                <div className="text-lg font-semibold text-gray-900 mb-2">{stat.label}</div>
+                <div className="text-3xl font-bold text-navy-800 mb-2">{stat.value}</div>
+                <div className="text-lg font-semibold text-navy-800 mb-2">{stat.label}</div>
                 <div className="text-sm text-gray-600">{stat.description}</div>
               </CardContent>
             </Card>

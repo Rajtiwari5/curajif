@@ -36,10 +36,10 @@ export default function PartnershipBenefits() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-blue-50">
+    <section className="py-16 md:py-24 bg-navy-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Partnership Benefits</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Partnership Benefits</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Discover the advantages of partnering with our incubation center and joining our innovation ecosystem
           </p>
@@ -49,10 +49,10 @@ export default function PartnershipBenefits() {
           {benefits.map((benefit, index) => (
             <Card key={index} className="text-center hover:shadow-lg transition-shadow bg-white">
               <CardContent className="p-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <benefit.icon className="h-8 w-8 text-blue-600" />
+                <div className="w-16 h-16 bg-navy-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <benefit.icon className="h-8 w-8 text-navy-700" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{benefit.title}</h3>
+                <h3 className="text-xl font-semibold text-navy-800 mb-3">{benefit.title}</h3>
                 <p className="text-gray-600">{benefit.description}</p>
               </CardContent>
             </Card>

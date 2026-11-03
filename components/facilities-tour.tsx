@@ -49,7 +49,7 @@ export default function FacilitiesTour() {
     <section className="py-16 md:py-24 bg-gray-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Visit Our Facilities</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Visit Our Facilities</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Experience our world-class facilities firsthand. Schedule a tour or explore virtually at your convenience
           </p>
@@ -60,7 +60,7 @@ export default function FacilitiesTour() {
           {tourOptions.map((option, index) => (
             <Card key={index} className="hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{option.title}</h3>
+                <h3 className="text-xl font-semibold text-navy-800 mb-3">{option.title}</h3>
                 <p className="text-gray-600 mb-4">{option.description}</p>
 
                 <div className="space-y-2 mb-4">
@@ -75,7 +75,7 @@ export default function FacilitiesTour() {
                 </div>
 
                 <div className="mb-6">
-                  <h4 className="font-medium text-gray-900 mb-2">Includes:</h4>
+                  <h4 className="font-medium text-navy-800 mb-2">Includes:</h4>
                   <ul className="space-y-1">
                     {option.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-center text-sm text-gray-600">
@@ -100,12 +100,12 @@ export default function FacilitiesTour() {
           {/* Form */}
           <Card>
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Schedule Your Visit</h3>
+              <h3 className="text-2xl font-bold text-navy-800 mb-6">Schedule Your Visit</h3>
 
               {isSubmitted ? (
                 <div className="text-center py-8">
                   <CheckCircle className="h-16 w-16 text-green-600 mx-auto mb-4" />
-                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Tour Scheduled!</h4>
+                  <h4 className="text-xl font-semibold text-navy-800 mb-2">Tour Scheduled!</h4>
                   <p className="text-gray-600">We'll contact you within 24 hours to confirm your tour details.</p>
                 </div>
               ) : (
@@ -193,12 +193,12 @@ export default function FacilitiesTour() {
           <div className="space-y-8">
             <Card>
               <CardContent className="p-6">
-                <h4 className="font-semibold text-gray-900 mb-4">Visit Information</h4>
+                <h4 className="font-semibold text-navy-800 mb-4">Visit Information</h4>
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
-                    <MapPin className="h-5 w-5 text-blue-600 mt-0.5" />
+                    <MapPin className="h-5 w-5 text-navy-700 mt-0.5" />
                     <div>
-                      <p className="font-medium text-gray-900">Address</p>
+                      <p className="font-medium text-navy-800">Address</p>
                       <p className="text-sm text-gray-600">
                         CURAJ Incubation Foundation
                         <br />
@@ -209,9 +209,9 @@ export default function FacilitiesTour() {
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Clock className="h-5 w-5 text-blue-600 mt-0.5" />
+                    <Clock className="h-5 w-5 text-navy-700 mt-0.5" />
                     <div>
-                      <p className="font-medium text-gray-900">Tour Hours</p>
+                      <p className="font-medium text-navy-800">Tour Hours</p>
                       <p className="text-sm text-gray-600">
                         Monday - Friday: 9:00 AM - 5:00 PM
                         <br />
@@ -222,13 +222,13 @@ export default function FacilitiesTour() {
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Users className="h-5 w-5 text-blue-600 mt-0.5" />
+                    <Users className="h-5 w-5 text-navy-700 mt-0.5" />
                     <div>
-                      <p className="font-medium text-gray-900">Contact</p>
+                      <p className="font-medium text-navy-800">Contact</p>
                       <p className="text-sm text-gray-600">
-                        info@curajif.in
+                        contact@curajif.in
                         <br />
-                        +1 (555) 123-4567
+                        +91 88906 32934
                       </p>
                     </div>
                   </div>

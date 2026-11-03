@@ -33,7 +33,7 @@ export default function FacilitiesOverview() {
           {/* Text Content */}
           <div>
             <Badge className="mb-4">World-Class Infrastructure</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Designed for Innovation and Growth</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-6">Designed for Innovation and Growth</h2>
             <p className="text-lg text-gray-600 mb-6">
               Our facilities are thoughtfully designed to provide everything entrepreneurs need to build successful
               companies. From flexible workspaces to cutting-edge technology labs, we've created an environment that
@@ -48,11 +48,11 @@ export default function FacilitiesOverview() {
             <div className="grid grid-cols-2 gap-4">
               {highlights.map((highlight, index) => (
                 <div key={index} className="flex items-start space-x-3">
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <highlight.icon className="h-5 w-5 text-blue-600" />
+                  <div className="w-10 h-10 bg-navy-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <highlight.icon className="h-5 w-5 text-navy-700" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{highlight.title}</h3>
+                    <h3 className="font-semibold text-navy-800 mb-1">{highlight.title}</h3>
                     <p className="text-sm text-gray-600">{highlight.description}</p>
                   </div>
                 </div>
@@ -74,15 +74,15 @@ export default function FacilitiesOverview() {
               <div className="bg-white/50 backdrop-blur rounded-lg p-4">
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-gray-900">150+</div>
+                    <div className="text-2xl font-bold text-navy-800">150+</div>
                     <div className="text-xs text-gray-600">Companies</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-gray-900">95%</div>
+                    <div className="text-2xl font-bold text-navy-800">95%</div>
                     <div className="text-xs text-gray-600">Occupancy</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-gray-900">4.8★</div>
+                    <div className="text-2xl font-bold text-navy-800">4.8★</div>
                     <div className="text-xs text-gray-600">Rating</div>
                   </div>
                 </div>

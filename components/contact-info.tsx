@@ -35,16 +35,16 @@ export default function ContactInfo() {
     <div className="bg-white p-8 lg:p-12">
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h2>
+          <h2 className="text-2xl font-bold text-navy-800 mb-6">Contact Information</h2>
 
           <div className="space-y-6">
             {contactMethods.map((method, index) => (
               <div key={index} className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <method.icon className="h-6 w-6 text-blue-600" />
+                <div className="w-12 h-12 bg-navy-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <method.icon className="h-6 w-6 text-navy-700" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{method.title}</h3>
+                  <h3 className="font-semibold text-navy-800 mb-1">{method.title}</h3>
                   {method.details.map((detail, detailIndex) => (
                     <p key={detailIndex} className="text-gray-600">
                       {detail}
@@ -60,14 +60,14 @@ export default function ContactInfo() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center mb-4">
-              <Clock className="h-5 w-5 text-blue-600 mr-2" />
-              <h3 className="font-semibold text-gray-900">Office Hours</h3>
+              <Clock className="h-5 w-5 text-navy-700 mr-2" />
+              <h3 className="font-semibold text-navy-800">Office Hours</h3>
             </div>
             <div className="space-y-2">
               {officeHours.map((schedule, index) => (
                 <div key={index} className="flex justify-between">
                   <span className="text-gray-600">{schedule.day}</span>
-                  <span className="font-medium text-gray-900">{schedule.hours}</span>
+                  <span className="font-medium text-navy-800">{schedule.hours}</span>
                 </div>
               ))}
             </div>
@@ -77,8 +77,8 @@ export default function ContactInfo() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center mb-4">
-              <Calendar className="h-5 w-5 text-blue-600 mr-2" />
-              <h3 className="font-semibold text-gray-900">Schedule a Visit</h3>
+              <Calendar className="h-5 w-5 text-navy-700 mr-2" />
+              <h3 className="font-semibold text-navy-800">Schedule a Visit</h3>
             </div>
             <p className="text-gray-600 mb-4">Want to see our facilities? Schedule a campus tour and meet our team.</p>
             <Button className="w-full">
@@ -91,8 +91,8 @@ export default function ContactInfo() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center mb-4">
-              <Users className="h-5 w-5 text-blue-600 mr-2" />
-              <h3 className="font-semibold text-gray-900">Connect With Us</h3>
+              <Users className="h-5 w-5 text-navy-700 mr-2" />
+              <h3 className="font-semibold text-navy-800">Connect With Us</h3>
             </div>
             <p className="text-gray-600 mb-4">Follow us on social media for the latest updates and news.</p>
             <div className="flex space-x-2">

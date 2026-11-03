@@ -82,7 +82,7 @@ export default function FacilitiesAmenities() {
     <section className="py-16 md:py-24">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Premium Amenities</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Premium Amenities</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Everything you need to focus on building your business, from high-speed internet to wellness facilities
           </p>
@@ -92,10 +92,10 @@ export default function FacilitiesAmenities() {
           {amenities.map((amenity, index) => (
             <Card key={index} className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <amenity.icon className="h-6 w-6 text-blue-600" />
+                <div className="w-12 h-12 bg-navy-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <amenity.icon className="h-6 w-6 text-navy-700" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{amenity.title}</h3>
+                <h3 className="font-semibold text-navy-800 mb-2">{amenity.title}</h3>
                 <p className="text-sm text-gray-600">{amenity.description}</p>
               </CardContent>
             </Card>

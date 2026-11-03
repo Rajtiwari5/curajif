@@ -7,7 +7,7 @@ export default function LocationMap() {
     <section className="py-16 md:py-24 bg-gray-50">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Find Us</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">Find Us</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             CURAJ Incubation Foundation is easily accessible by road, rail, and air. See below for detailed connectivity and distances from major locations.
           </p>
@@ -28,8 +28,8 @@ export default function LocationMap() {
                   className="absolute inset-0 w-full h-full"
                 ></iframe>
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/80 rounded shadow px-4 py-2 flex items-center gap-2 z-10">
-                  <MapPin className="h-6 w-6 text-blue-600" />
-                  <span className="font-semibold text-gray-900">CURAJ Incubation Foundation</span>
+                  <MapPin className="h-6 w-6 text-navy-700" />
+                  <span className="font-semibold text-navy-800">CURAJ Incubation Foundation</span>
                 </div>
               </div>
             </Card>
@@ -40,8 +40,8 @@ export default function LocationMap() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <Car className="h-5 w-5 text-blue-600 mr-2" />
-                  <h3 className="font-semibold text-gray-900">By Car</h3>
+                  <Car className="h-5 w-5 text-navy-700 mr-2" />
+                  <h3 className="font-semibold text-navy-800">By Car</h3>
                 </div>
                 <p className="text-gray-600 text-sm mb-4">
                   The University is about 1.5 Km from National Highway-8 (NH-8). Free parking is available in the university parking lot.
@@ -67,8 +67,8 @@ export default function LocationMap() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <Train className="h-5 w-5 text-blue-600 mr-2" />
-                  <h3 className="font-semibold text-gray-900">Train Connectivity</h3>
+                  <Train className="h-5 w-5 text-navy-700 mr-2" />
+                  <h3 className="font-semibold text-navy-800">Train Connectivity</h3>
                 </div>
                 <ul className="text-gray-600 text-sm mb-4 space-y-1">
                   <li>
@@ -101,8 +101,8 @@ export default function LocationMap() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <Bus className="h-5 w-5 text-blue-600 mr-2" />
-                  <h3 className="font-semibold text-gray-900">Bus Connectivity</h3>
+                  <Bus className="h-5 w-5 text-navy-700 mr-2" />
+                  <h3 className="font-semibold text-navy-800">Bus Connectivity</h3>
                 </div>
                 <ul className="text-gray-600 text-sm mb-4 space-y-1">
                   <li>

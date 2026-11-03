@@ -137,7 +137,7 @@ export default function RegistrationPage() {
               <input
                 type="file"
                 name="letter"
-                className="w-full border-2 border-gray-300 p-2 focus:border-blue-600 focus:outline-none"
+                className="w-full border-2 border-gray-300 p-2 focus:border-navy-700 focus:outline-none"
                 required
               />
             </PaperFormField>
@@ -150,7 +150,7 @@ export default function RegistrationPage() {
                   href="https://curajif.in/Agreement.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline ml-2"
+                  className="text-navy-700 underline ml-2"
                 >
                   View Agreement
                 </a>
