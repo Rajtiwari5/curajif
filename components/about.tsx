@@ -11,7 +11,7 @@ const pillars = [
 
 const facts = [
   { value: "2009", label: "Established by an Act of Parliament" },
-  { value: "518", label: "Acre campus at Bandarsindri" },
+  { value: "518", label: "Acre campus at Kishangarh" },
   { value: "A++", label: "NAAC accreditation" },
   { value: "12", label: "Schools · 36 departments" },
 ]
@@ -28,7 +28,7 @@ export default function About() {
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             The Central University of Rajasthan was established in 2009 by an Act of Parliament on a 518-acre campus
-            at Bandarsindri, on the Jaipur–Ajmer highway. Today it is a NAAC A++ accredited, UGC Category-I
+            at Kishangarh, Ajmer, on the Jaipur–Ajmer highway. Today it is a NAAC A++ accredited, UGC Category-I
             university with 12 schools and 36 academic departments, spanning life sciences, engineering, management,
             social sciences and more.
           </p>
@@ -66,7 +66,7 @@ export default function About() {
               <Image src="/admin-building.jpg" alt="Administrative building, Central University of Rajasthan" fill sizes="(max-width:1024px) 100vw, 560px" className="object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-sm font-semibold text-white">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-saffron-400" /> CURAJ campus, Bandarsindri
+                  <MapPin className="h-4 w-4 text-saffron-400" /> CURAJ campus, Kishangarh
                 </span>
               </figcaption>
             </figure>

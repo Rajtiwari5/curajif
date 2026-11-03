@@ -18,7 +18,7 @@ export default function FacilitiesPage() {
           eyebrow="Facilities"
           title="Labs, workspace and support to"
           highlight="build what's next"
-          description="Prototype development, biotech research space and incubation desks on the CURAJ campus at Bandarsindri."
+          description="Prototype development, biotech research space and incubation desks on the CURAJ campus at Kishangarh, Ajmer."
           image="/admin-building.jpg"
           imageAlt="Central University of Rajasthan campus"
           badges={["Prototype development", "Biotechnology lab", "Incubation spaces"]}
