@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { ArrowRight, CalendarClock, CheckCircle2, Trophy, Megaphone, Users2, Presentation, Newspaper } from "lucide-react"
+import Image from "next/image"
 import SmartLink from "@/components/smart-link"
-import { updates, formatDate, isOpen, igLink, type Update } from "@/lib/updates"
+import { updates, formatDate, isOpen, igLink, postImage, type Update } from "@/lib/updates"
 
 const categoryIcon = {
   Opportunity: Megaphone,
@@ -104,9 +105,15 @@ export default function Opportunities() {
                       rel="noopener noreferrer"
                       className="group flex gap-3"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-saffron-400">
-                        <Icon className="h-4 w-4" />
-                      </span>
+                      {u.image ? (
+                        <span className="relative mt-0.5 h-12 w-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
+                          <Image src={postImage(u)} alt="" fill sizes="48px" className="object-cover object-top" />
+                        </span>
+                      ) : (
+                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-saffron-400">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                      )}
                       <span>
                         <span className="block text-xs text-white/55">
                           {u.category} · {formatDate(u.date)}

@@ -31,6 +31,7 @@ import {
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
   igLink,
+  postImage,
   type UpdateCategory,
 } from "@/lib/updates"
 
@@ -142,8 +143,15 @@ export function UpdatesStrip({
                 href={igLink(u)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col rounded-3xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-3xl border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
+                {u.image && (
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                    <Image src={postImage(u)} alt="" fill aria-hidden sizes="320px" className="scale-110 object-cover opacity-60 blur-xl" />
+                    <Image src={postImage(u)} alt={u.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain transition duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1 font-bold text-navy-700">
                     <Icon className="h-3.5 w-3.5" /> {u.category}
@@ -155,6 +163,7 @@ export function UpdatesStrip({
                 <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-navy-700 group-hover:text-saffron-600">
                   View post <ArrowUpRight className="h-4 w-4" />
                 </span>
+                </div>
               </a>
             )
           })}

@@ -30,11 +30,16 @@ export interface Update {
   cta?: { label: string; href: string }
   poster: Poster
   slides?: number
+  /** Post image saved in /public/instagram (first slide / reel cover). */
+  image?: { w: number; h: number }
 }
+
+export const postImage = (u: Pick<Update, "id">) => `/instagram/${u.id}.webp`
 
 export const updates: Update[] = [
   {
     id: "DfHG5u7Rzdq",
+    image: { w: 478, h: 598 },
     kind: "p",
     date: "2026-10-30",
     category: "Opportunity",
@@ -52,6 +57,7 @@ export const updates: Update[] = [
   },
   {
     id: "DfG8KOmjAdc",
+    image: { w: 798, h: 448 },
     kind: "p",
     date: "2026-10-29",
     category: "Outreach",
@@ -63,6 +69,7 @@ export const updates: Update[] = [
   },
   {
     id: "DfFUgEgkxkv",
+    image: { w: 462, h: 598 },
     kind: "p",
     date: "2026-10-29",
     category: "Opportunity",
@@ -76,6 +83,7 @@ export const updates: Update[] = [
   },
   {
     id: "De6VWUPTQhj",
+    image: { w: 448, h: 598 },
     kind: "p",
     date: "2026-10-25",
     category: "Opportunity",
@@ -88,6 +96,7 @@ export const updates: Update[] = [
   },
   {
     id: "De4h0ggkxWh",
+    image: { w: 448, h: 598 },
     kind: "p",
     date: "2026-10-24",
     category: "Achievement",
@@ -99,6 +108,7 @@ export const updates: Update[] = [
   },
   {
     id: "Delkv8hE7ji",
+    image: { w: 798, h: 418 },
     kind: "p",
     date: "2026-10-16",
     category: "Event",
@@ -109,6 +119,7 @@ export const updates: Update[] = [
   },
   {
     id: "DejcT8nTt_4",
+    image: { w: 722, h: 598 },
     kind: "p",
     date: "2026-10-16",
     category: "In the news",
@@ -119,6 +130,7 @@ export const updates: Update[] = [
   },
   {
     id: "DeJci3mk5zu",
+    image: { w: 478, h: 598 },
     kind: "p",
     date: "2026-10-06",
     category: "Opportunity",
@@ -137,6 +149,7 @@ export const updates: Update[] = [
   },
   {
     id: "DeBhLEZzcL4",
+    image: { w: 448, h: 598 },
     kind: "p",
     date: "2026-10-03",
     category: "Opportunity",
@@ -148,6 +161,7 @@ export const updates: Update[] = [
   },
   {
     id: "Dd6jVJbTtu5",
+    image: { w: 336, h: 598 },
     kind: "reel",
     date: "2026-09-30",
     category: "Event",
@@ -158,6 +172,7 @@ export const updates: Update[] = [
   },
   {
     id: "Dd6E8V5E-RF",
+    image: { w: 598, h: 598 },
     kind: "p",
     date: "2026-09-30",
     category: "Announcement",
@@ -170,6 +185,7 @@ export const updates: Update[] = [
   },
   {
     id: "Dd0oTAvsP7C",
+    image: { w: 336, h: 598 },
     kind: "reel",
     date: "2026-09-28",
     category: "Event",
@@ -289,7 +305,7 @@ export const fellowships = [
     name: "E-YUVA Fellowship",
     audience: "Undergraduate students in Life Sciences",
     seats: "5 team slots (2026 call)",
-    eligibility: "Undergraduate students in Life Sciences, applying as teams with a faculty mentor.",
+    eligibility: "Undergraduate students in Life Sciences, applying as a team of 3–5 with a mentor. 1st and 2nd-year students are encouraged to apply.",
     perks: [
       "₹7,500 quarterly stipend per student (₹2,500/month equivalent)",
       "Up to ₹2.5 lakh annual research grant per team",
@@ -301,7 +317,7 @@ export const fellowships = [
     name: "Innovation Fellowship",
     audience: "PG, PhD & post-doctoral researchers",
     seats: "3 seats (2026 call)",
-    eligibility: "Candidates who have completed a PhD or PG degree in Life Sciences or allied science subjects.",
+    eligibility: "Completed a Master's in life sciences (apply within 3 years of completion) or a PhD (within 2 years). Women are exempt from these time limits. Fellows work full-time at the centre; current PG/PhD students are not eligible.",
     perks: [
       "₹50,000/month for PhD / post-doctoral fellows",
       "₹30,000/month for PG fellows",

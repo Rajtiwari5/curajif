@@ -1,5 +1,6 @@
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import Image from "next/image"
 import PageHero from "@/components/page-hero"
 import { ArrowUpRight, Briefcase, CalendarClock, CheckCircle2, GraduationCap, Instagram, IndianRupee, Info, UserRound } from "lucide-react"
 import { recruitment, formatDate, isOpen, igLink } from "@/lib/updates"
@@ -145,10 +146,15 @@ export default function CareersPage() {
               href={igLink({ kind: "p", id: recruitment.postId })}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-3xl bg-gradient-to-br from-teal-500 to-teal-700 p-8 text-white transition hover:-translate-y-1 hover:shadow-xl"
+              className="group flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-teal-500 to-teal-700 p-8 text-white transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider">Recruitment 2026</span>
-              <div className="mt-10">
+              <div className="flex items-start justify-between gap-4">
+                <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider">Recruitment 2026</span>
+                <span className="relative -mr-2 -mt-2 h-40 w-32 shrink-0 rotate-3 overflow-hidden rounded-xl shadow-2xl ring-4 ring-white/30 transition group-hover:rotate-0">
+                  <Image src="/instagram/DfHG5u7Rzdq.webp" alt="We are hiring poster" fill sizes="128px" className="object-cover object-top" />
+                </span>
+              </div>
+              <div className="mt-6">
                 <p className="text-3xl font-extrabold leading-tight">See the full advertisement on Instagram</p>
                 <p className="mt-2 text-white/80">All four pages: posts, qualifications, job descriptions and general terms.</p>
                 <span className="mt-6 inline-flex items-center gap-2 font-semibold">

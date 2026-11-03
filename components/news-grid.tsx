@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react"
 import { Search, Calendar, ArrowUpRight, Trophy, Megaphone, Presentation, Users2, Sparkles, Newspaper } from "lucide-react"
-import { updates, formatDate, INSTAGRAM_URL, type UpdateCategory } from "@/lib/updates"
+import Image from "next/image"
+import { updates, formatDate, INSTAGRAM_URL, postImage, type UpdateCategory } from "@/lib/updates"
 
 const meta: Record<UpdateCategory, { icon: typeof Trophy; tone: string }> = {
   Opportunity: { icon: Sparkles, tone: "bg-emerald-50 text-emerald-700" },
@@ -74,10 +75,17 @@ export default function NewsGrid() {
                 href={`https://www.instagram.com/${u.kind}/${u.id}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-col rounded-3xl border bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                className={`group flex flex-col overflow-hidden rounded-3xl border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
                   i === 0 && category === "All" && !q ? "lg:col-span-2" : ""
                 }`}
               >
+                {u.image && (
+                  <div className={`relative overflow-hidden bg-slate-100 ${i === 0 && category === "All" && !q ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
+                    <Image src={postImage(u)} alt="" fill aria-hidden sizes="320px" className="scale-110 object-cover opacity-60 blur-xl" />
+                    <Image src={postImage(u)} alt={u.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain transition duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-7">
                 <div className="flex items-center justify-between">
                   <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${tone}`}>
                     <Icon className="h-3.5 w-3.5" /> {u.category}
@@ -98,6 +106,7 @@ export default function NewsGrid() {
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy-700 group-hover:text-saffron-600">
                   View on Instagram <ArrowUpRight className="h-4 w-4" />
                 </span>
+                </div>
               </a>
             )
           })}
