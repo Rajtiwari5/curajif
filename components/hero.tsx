@@ -58,9 +58,9 @@ export default function Hero() {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
               <BadgeCheck className="h-3.5 w-3.5 text-saffron-400" /> DST–NIDHI supported
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-saffron-400" /> BIRAC E-YUVA Centre
-            </span>
+            <Link href="/e-yuva" className="inline-flex items-center gap-1.5 rounded-full border border-saffron-400/40 bg-saffron-500/15 px-3 py-1 text-xs font-semibold backdrop-blur transition hover:bg-saffron-500/25">
+              <Sparkles className="h-3.5 w-3.5 text-saffron-400" /> New: BIRAC E-YUVA Centre →
+            </Link>
           </div>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
@@ -87,7 +87,7 @@ export default function Hero() {
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col bg-navy-900/60 px-4 py-4 backdrop-blur">
                 <dt className="order-2 text-xs font-medium text-white/60">{s.label}</dt>
-                <dd className="text-2xl font-extrabold tracking-tight text-white">{s.value}</dd>
+                <dd className="whitespace-nowrap text-2xl font-extrabold tracking-tight text-white lg:text-xl xl:text-2xl">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -148,7 +148,7 @@ export default function Hero() {
 
           {openCall && (
             <Link
-              href="#opportunities"
+              href={openCall.cta?.href ?? "#opportunities"}
               className="group absolute -top-7 left-4 right-4 z-10 flex items-center gap-3 rounded-2xl bg-white p-4 text-navy-800 shadow-xl ring-1 ring-black/5 transition hover:-translate-y-0.5 sm:left-auto sm:right-6 sm:max-w-xs"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-50 text-saffron-600">

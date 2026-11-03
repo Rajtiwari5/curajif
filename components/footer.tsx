@@ -18,6 +18,7 @@ const columns = [
       { href: "/team", label: "Our team" },
       { href: "/facilities", label: "Facilities" },
       { href: "/programs", label: "Programs" },
+      { href: "/e-yuva", label: "BIRAC E-YUVA Centre" },
       { href: "/partners", label: "Partners" },
       { href: "/news", label: "News & events" },
     ],
@@ -29,6 +30,7 @@ const columns = [
       { href: "/submit-idea", label: "Submit your idea" },
       { href: "/registration", label: "Event registration" },
       { href: "/stage-status", label: "Stage & status form" },
+      { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact us" },
     ],
   },
@@ -64,8 +66,8 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Innovation · Incubation · Entrepreneurship. A DST–NIDHI supported incubator and BIRAC E-YUVA Centre at the
-            Central University of Rajasthan.
+            Empowering young innovators, fostering entrepreneurship and building a strong innovation ecosystem — a
+            DST–NIDHI supported incubator and BIRAC E-YUVA Centre at the Central University of Rajasthan.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {socials.map(({ href, label, icon: Icon }) => (

@@ -7,14 +7,17 @@ import { updates, formatDate, isOpen } from "@/lib/updates"
 export default function NewsTickerSmooth() {
   // Open calls first, then the latest news — all sourced from @curaj_ifs.
   const items = [
-    ...updates.filter((u) => isOpen(u)).map((u) => ({
-      text: `${u.title} — apply by ${formatDate(u.deadline!)}`,
-      href: u.cta?.href ?? "/news",
-      external: !!u.cta,
-      hot: true,
-    })),
     ...updates
-      .filter((u) => !u.deadline)
+      .filter((u) => isOpen(u) && u.highlights)
+      .map((u) => ({
+        text: `${u.title} — apply by ${formatDate(u.deadline!)}`,
+        href: u.cta?.href ?? "/news",
+        external: !!u.cta?.href.startsWith("http"),
+        hot: true,
+      })),
+    { text: "CURAJ selected as a newly established BIRAC E-YUVA Centre", href: "/e-yuva", external: false, hot: false },
+    ...updates
+      .filter((u) => !u.deadline && u.id !== "Dd6E8V5E-RF")
       .slice(0, 4)
       .map((u) => ({ text: u.title, href: "/news", external: false, hot: false })),
   ]

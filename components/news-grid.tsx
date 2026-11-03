@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Search, Calendar, ArrowUpRight, Trophy, Megaphone, Presentation, Users2, Sparkles } from "lucide-react"
+import { Search, Calendar, ArrowUpRight, Trophy, Megaphone, Presentation, Users2, Sparkles, Newspaper } from "lucide-react"
 import { updates, formatDate, INSTAGRAM_URL, type UpdateCategory } from "@/lib/updates"
 
 const meta: Record<UpdateCategory, { icon: typeof Trophy; tone: string }> = {
@@ -10,6 +10,7 @@ const meta: Record<UpdateCategory, { icon: typeof Trophy; tone: string }> = {
   Event: { icon: Presentation, tone: "bg-sky-50 text-sky-700" },
   Outreach: { icon: Users2, tone: "bg-violet-50 text-violet-700" },
   Announcement: { icon: Megaphone, tone: "bg-navy-50 text-navy-700" },
+  "In the news": { icon: Newspaper, tone: "bg-rose-50 text-rose-700" },
 }
 
 export default function NewsGrid() {

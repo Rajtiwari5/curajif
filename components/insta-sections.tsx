@@ -16,7 +16,10 @@ import {
   Users2,
   Megaphone,
   Sparkles,
+  Newspaper,
+  Mail,
 } from "lucide-react"
+import SmartLink from "@/components/smart-link"
 import {
   updates,
   formatDate,
@@ -27,10 +30,10 @@ import {
   fellowships,
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
+  igLink,
   type UpdateCategory,
 } from "@/lib/updates"
 
-const igLink = (u: { kind: string; id: string }) => `https://www.instagram.com/${u.kind}/${u.id}/`
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-sm font-bold uppercase tracking-[0.18em] text-saffron-600">{children}</p>
@@ -73,14 +76,12 @@ export function HiringBanner() {
                 })}
               </ul>
               {job.cta && (
-                <a
+                <SmartLink
                   href={job.cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-saffron-500 px-6 py-3 font-semibold transition hover:bg-saffron-600"
                 >
-                  {job.cta.label} <ArrowUpRight className="h-4 w-4" />
-                </a>
+                  {job.cta.label} <ArrowRight className="h-4 w-4" />
+                </SmartLink>
               )}
             </div>
           </div>
@@ -99,6 +100,7 @@ const catIcon: Record<UpdateCategory, typeof Trophy> = {
   Event: Presentation,
   Outreach: Users2,
   Announcement: Megaphone,
+  "In the news": Newspaper,
 }
 
 export function UpdatesStrip({
@@ -168,7 +170,7 @@ export function UpdatesStrip({
 export function Credentials() {
   const items = [
     { icon: Building, title: "DST–NIDHI supported", text: "Part of the Department of Science & Technology's NIDHI incubation ecosystem." },
-    { icon: Microscope, title: "BIRAC E-YUVA Centre", text: "A BIRAC-supported centre for life-science and biotech innovation by young researchers." },
+    { icon: Microscope, title: "BIRAC E-YUVA Centre", text: "Selected in 2026 as a newly established BIRAC E-YUVA Centre for young life-science innovators." },
     { icon: Users2, title: "VIBRANT programme", text: "Regional outreach through Design Thinking Workshops and sensitisation sessions." },
   ]
   return (
@@ -247,6 +249,11 @@ export function Leadership() {
                 <h3 className="text-lg font-bold text-navy-800">{p.name}</h3>
                 <p className="text-sm font-semibold text-saffron-600">{p.role}</p>
                 <p className="mt-1 text-sm text-slate-600">{p.detail}</p>
+                {p.email && (
+                  <a href={`mailto:${p.email}`} className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-700 hover:text-saffron-600">
+                    <Mail className="h-3.5 w-3.5" /> {p.email}
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -260,7 +267,7 @@ export function Leadership() {
 /* Programs: fellowships                                               */
 /* ------------------------------------------------------------------ */
 export function Fellowships() {
-  const call = updates.find((u) => /fellowship/i.test(u.title) && u.deadline)
+  const call = updates.find((u) => u.id === "DeJci3mk5zu")
   const open = call ? isOpen(call) : false
   return (
     <section className="bg-slate-50 py-20 md:py-24">
@@ -284,8 +291,9 @@ export function Fellowships() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {fellowships.map((f, i) => (
             <div key={f.name} className={`rounded-3xl p-8 ${i === 1 ? "bg-navy-800 text-white" : "border bg-white"}`}>
-              <p className={`text-sm font-semibold ${i === 1 ? "text-saffron-400" : "text-saffron-600"}`}>{f.audience}</p>
+              <p className={`text-sm font-semibold ${i === 1 ? "text-saffron-400" : "text-saffron-600"}`}>{f.audience} · {f.seats}</p>
               <h3 className={`mt-2 text-2xl font-extrabold ${i === 1 ? "text-white" : "text-navy-800"}`}>{f.name}</h3>
+              <p className={`mt-3 text-sm ${i === 1 ? "text-white/70" : "text-slate-600"}`}>{f.eligibility}</p>
               <ul className="mt-6 space-y-3">
                 {f.perks.map((p) => (
                   <li key={p} className={`flex items-start gap-3 ${i === 1 ? "text-white/85" : "text-slate-700"}`}>
@@ -296,7 +304,10 @@ export function Fellowships() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-slate-500">
+        <Link href="/e-yuva" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-navy-700 hover:text-saffron-600">
+          Everything about the E-YUVA Centre <ArrowRight className="h-4 w-4" />
+        </Link>
+        <p className="mt-3 text-sm text-slate-500">
           Details as announced on {INSTAGRAM_HANDLE}. Official guidelines and applications:{" "}
           <a href="https://www.birac.nic.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-700 underline underline-offset-2">
             birac.nic.in
@@ -331,8 +342,9 @@ export function EYuvaCentre() {
           <Eyebrow>New · BIRAC-supported</Eyebrow>
           <h2 className="mt-3 text-3xl font-extrabold text-navy-800 md:text-4xl">The E-YUVA Centre at CURAJ</h2>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
-            Our BIRAC E-YUVA Centre promotes research, innovation and startup development in life sciences and
-            biotechnology — hosting fellows, mentoring sessions and proposal-writing workshops.
+            In 2026 CURAJ was selected as a newly established BIRAC E-YUVA Centre. It promotes research, innovation
+            and startup development in life sciences and biotechnology — hosting fellows, mentoring sessions and
+            proposal-writing workshops.
           </p>
           <div className="mt-8 space-y-4">
             {labs.map((l) => (
@@ -347,8 +359,8 @@ export function EYuvaCentre() {
               </div>
             ))}
           </div>
-          <Link href="/programs" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-navy-700 hover:text-saffron-600">
-            See fellowships <ArrowRight className="h-4 w-4" />
+          <Link href="/e-yuva" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-navy-700 hover:text-saffron-600">
+            Explore the E-YUVA Centre <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -400,7 +412,7 @@ export function ContactExtras() {
     <section className="bg-slate-50 py-16">
       <div className="container grid gap-6 md:grid-cols-2">
         {job && (
-          <a href={job.cta?.href} target="_blank" rel="noopener noreferrer" className="group flex gap-5 rounded-3xl bg-navy-800 p-7 text-white transition hover:-translate-y-1 hover:shadow-xl">
+          <Link href="/careers" className="group flex gap-5 rounded-3xl bg-navy-800 p-7 text-white transition hover:-translate-y-1 hover:shadow-xl">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-saffron-400">
               <Briefcase className="h-6 w-6" />
             </span>
@@ -409,10 +421,10 @@ export function ContactExtras() {
               <span className="mt-1 block text-lg font-bold">E-YUVA Centre openings — apply by {formatDate(job.deadline!)}</span>
               <span className="mt-1 block text-sm text-white/70">Project Coordinator, Project Assistant and Office Assistant roles.</span>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-saffron-400">
-                View advertisement <ArrowUpRight className="h-4 w-4" />
+                See roles &amp; eligibility <ArrowRight className="h-4 w-4" />
               </span>
             </span>
-          </a>
+          </Link>
         )}
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="group flex gap-5 rounded-3xl border bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 text-white">
@@ -427,6 +439,58 @@ export function ContactExtras() {
             </span>
           </span>
         </a>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Home: E-YUVA spotlight                                              */
+/* ------------------------------------------------------------------ */
+export function EYuvaSpotlight() {
+  const stats = [
+    { v: "3", l: "Innovation Fellow seats" },
+    { v: "5", l: "E-YUVA team slots" },
+    { v: "₹50k", l: "per month for post-docs" },
+    { v: "₹2.5 L", l: "annual grant per UG team" },
+  ]
+  return (
+    <section className="bg-white py-16 md:py-20">
+      <div className="container">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-saffron-500 via-saffron-500 to-amber-500 p-8 text-white md:p-12">
+          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/15 blur-2xl" />
+          <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-navy-800/20 blur-3xl" />
+          <div className="relative grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                <Megaphone className="h-3.5 w-3.5" /> Important announcement
+              </span>
+              <h2 className="mt-5 text-3xl font-extrabold leading-tight md:text-[2.6rem]">
+                CURAJ is now a BIRAC E-YUVA Centre
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-white/90">
+                A new milestone for the university: funded fellowships, research grants and mentoring for young
+                life-science innovators — right here on campus.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/e-yuva" className="inline-flex items-center justify-center gap-2 rounded-full bg-navy-800 px-6 py-3 font-semibold transition hover:bg-navy-900">
+                  Explore the centre <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/careers" className="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-6 py-3 font-semibold ring-1 ring-white/40 transition hover:bg-white/25">
+                  <Briefcase className="h-4 w-4" /> Join the team
+                </Link>
+              </div>
+            </div>
+            <dl className="grid grid-cols-2 gap-3">
+              {stats.map((s) => (
+                <div key={s.l} className="flex flex-col rounded-2xl bg-white/15 p-5 ring-1 ring-white/25 backdrop-blur">
+                  <dd className="text-3xl font-extrabold">{s.v}</dd>
+                  <dt className="mt-1 text-sm text-white/85">{s.l}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   )

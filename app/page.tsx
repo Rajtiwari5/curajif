@@ -9,6 +9,7 @@ import Startups from "@/components/startups"
 import InstagramFeed from "@/components/instagram-feed"
 import Forms from "@/components/forms"
 import Footer from "@/components/footer"
+import { EYuvaSpotlight } from "@/components/insta-sections"
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <TrustBar />
+        <EYuvaSpotlight />
         <About />
         <Opportunities />
         <Programs />

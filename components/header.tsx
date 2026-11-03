@@ -13,7 +13,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, ArrowRight, Instagram, Rocket, Users, IndianRupee, BookOpen, Info, UserRound, Building2 } from "lucide-react"
+import { Menu, ArrowRight, Instagram, Rocket, Users, IndianRupee, BookOpen, Info, UserRound, Building2, Briefcase, Handshake, Microscope } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { INSTAGRAM_URL } from "@/lib/updates"
 
@@ -21,9 +21,12 @@ const aboutLinks = [
   { href: "/about", title: "About Us", desc: "Our story, mission and vision", icon: Info },
   { href: "/team", title: "Our Team", desc: "Mentors, advisors and staff", icon: UserRound },
   { href: "/facilities", title: "Facilities", desc: "Labs, workspace and resources", icon: Building2 },
+  { href: "/partners", title: "Partners", desc: "BIRAC, DBT, DST and our ecosystem", icon: Handshake },
+  { href: "/careers", title: "Careers", desc: "Openings at the E-YUVA Centre", icon: Briefcase },
 ]
 
 const programLinks = [
+  { href: "/e-yuva", title: "BIRAC E-YUVA Centre", desc: "Fellowships & research grants for young innovators", icon: Microscope },
   { href: "/programs/accelerator", title: "Accelerator", desc: "Intensive support for early-stage startups", icon: Rocket },
   { href: "/programs/mentorship", title: "Mentorship", desc: "Guidance from industry and faculty experts", icon: Users },
   { href: "/programs/funding", title: "Funding Support", desc: "Grants, seed funds and investor access", icon: IndianRupee },
@@ -32,7 +35,6 @@ const programLinks = [
 
 const simpleLinks = [
   { href: "/news", label: "News" },
-  { href: "/partners", label: "Partners" },
   { href: "/contact", label: "Contact" },
 ]
 
@@ -87,7 +89,7 @@ export default function Header() {
       <div className="container flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3" aria-label="CURAJ Incubation Foundation — home">
           <img src="/CIF Logo Final.png" alt="" className="h-11 w-auto object-contain" />
-          <span className="hidden leading-tight sm:block">
+          <span className="hidden leading-tight sm:block lg:hidden xl:block">
             <span className="block text-[15px] font-bold text-navy-800">CURAJ Incubation Foundation</span>
             <span className="block text-xs font-medium text-muted-foreground">Central University of Rajasthan</span>
           </span>
@@ -113,7 +115,7 @@ export default function Header() {
                 About
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <div className="grid w-[540px] grid-cols-[200px_1fr] gap-3 p-4">
+                <div className="grid w-[560px] grid-cols-[200px_1fr] gap-3 p-4">
                   <Link
                     href="/about"
                     className="flex flex-col justify-end rounded-lg bg-gradient-to-br from-navy-700 to-navy-900 p-5 text-white"
@@ -143,7 +145,7 @@ export default function Header() {
                 Programs
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[560px] grid-cols-2 gap-1 p-4">
+                <ul className="grid w-[600px] grid-cols-2 gap-1 p-4">
                   {programLinks.map((l) => (
                     <MegaItem key={l.href} {...l} />
                   ))}
@@ -156,6 +158,18 @@ export default function Header() {
                   </li>
                 </ul>
               </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link href="/e-yuva" className={cn(pill(!!isActive("/e-yuva")), "gap-1.5")}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-saffron-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-saffron-500" />
+                  </span>
+                  E-YUVA
+                </Link>
+              </NavigationMenuLink>
             </NavigationMenuItem>
 
             {simpleLinks.map((l) => (

@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, CalendarClock, CheckCircle2, Trophy, Megaphone, Users2, Presentation } from "lucide-react"
-import { updates, formatDate, isOpen, type Update } from "@/lib/updates"
+import { ArrowRight, CalendarClock, CheckCircle2, Trophy, Megaphone, Users2, Presentation, Newspaper } from "lucide-react"
+import SmartLink from "@/components/smart-link"
+import { updates, formatDate, isOpen, igLink, type Update } from "@/lib/updates"
 
 const categoryIcon = {
   Opportunity: Megaphone,
@@ -8,6 +9,7 @@ const categoryIcon = {
   Event: Presentation,
   Outreach: Users2,
   Announcement: Megaphone,
+  "In the news": Newspaper,
 } as const
 
 function OpportunityCard({ u }: { u: Update }) {
@@ -48,23 +50,24 @@ function OpportunityCard({ u }: { u: Update }) {
       )}
 
       {u.cta && (
-        <a
+        <SmartLink
           href={u.cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
           className={`mt-7 inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
             open ? "bg-navy-700 text-white hover:bg-navy-800" : "border text-navy-700 hover:bg-navy-50"
           }`}
         >
-          {u.cta.label} <ArrowUpRight className="h-4 w-4" />
-        </a>
+          {u.cta.label} <ArrowRight className="h-4 w-4" />
+        </SmartLink>
       )}
     </article>
   )
 }
 
 export default function Opportunities() {
-  const calls = updates.filter((u) => u.deadline).sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)))
+  // One card per open call: the job opening and the fellowship call.
+  const calls = ["DfHG5u7Rzdq", "DeJci3mk5zu"]
+    .map((id) => updates.find((u) => u.id === id)!)
+    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)))
   const recent = updates.filter((u) => !u.deadline).slice(0, 5)
 
   return (
@@ -96,7 +99,7 @@ export default function Opportunities() {
                 return (
                   <li key={u.id}>
                     <a
-                      href={`https://www.instagram.com/${u.kind}/${u.id}/`}
+                      href={igLink(u)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex gap-3"
