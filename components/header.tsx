@@ -89,7 +89,7 @@ export default function Header() {
       <div className="container flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3" aria-label="CURAJ Incubation Foundation — home">
           <img src="/CIF Logo Final.png" alt="" className="h-11 w-auto object-contain" />
-          <span className="hidden leading-tight sm:block lg:hidden xl:block">
+          <span className="hidden leading-tight sm:block">
             <span className="block text-[15px] font-bold text-navy-800">CURAJ Incubation Foundation</span>
             <span className="block text-xs font-medium text-muted-foreground">Central University of Rajasthan</span>
           </span>
@@ -158,18 +158,6 @@ export default function Header() {
                   </li>
                 </ul>
               </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <NavigationMenuLink asChild>
-                <Link href="/e-yuva" className={cn(pill(!!isActive("/e-yuva")), "gap-1.5")}>
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-saffron-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-saffron-500" />
-                  </span>
-                  E-YUVA
-                </Link>
-              </NavigationMenuLink>
             </NavigationMenuItem>
 
             {simpleLinks.map((l) => (
