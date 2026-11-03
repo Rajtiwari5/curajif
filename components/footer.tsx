@@ -1,190 +1,140 @@
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { GraduationCap, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, Youtube } from "lucide-react"
+import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, Youtube, ArrowUpRight } from "lucide-react"
+import { INSTAGRAM_URL } from "@/lib/updates"
+
+const socials = [
+  { href: INSTAGRAM_URL, label: "Instagram", icon: Instagram },
+  { href: "https://www.linkedin.com/in/curaj-incubation-foundation-39b74a34b", label: "LinkedIn", icon: Linkedin },
+  { href: "https://www.facebook.com/curajofficial", label: "Facebook", icon: Facebook },
+  { href: "https://x.com/curajasthan", label: "X (Twitter)", icon: Twitter },
+  { href: "https://www.youtube.com/channel/UCP5Wuxa3sde1gZIMwNuhEsQ", label: "YouTube", icon: Youtube },
+]
+
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/team", label: "Our team" },
+      { href: "/facilities", label: "Facilities" },
+      { href: "/programs", label: "Programs" },
+      { href: "/partners", label: "Partners" },
+      { href: "/news", label: "News & events" },
+    ],
+  },
+  {
+    title: "Get started",
+    links: [
+      { href: "/apply", label: "Apply for incubation" },
+      { href: "/submit-idea", label: "Submit your idea" },
+      { href: "/registration", label: "Event registration" },
+      { href: "/stage-status", label: "Stage & status form" },
+      { href: "/contact", label: "Contact us" },
+    ],
+  },
+]
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="container px-4 py-16">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
-          {/* Brand & Description */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center space-x-2 mb-4">
-              <img 
-                src="/CIF Logo Final.png" 
-                alt="CURAJIF Logo" 
-                className="h-12 w-auto object-contain" 
-              />
-              <img 
-                src="/curaj-banner.png" 
-                alt="CURAJ Logo" 
-                className="h-12 w-auto object-contain" 
-              />
-              <img 
-                src="/ISC logo .png" 
-                alt="ISC Logo" 
-                className="h-12 w-auto object-contain rounded-full" 
-              />
-            </Link>
-            <p className="text-gray-400 mb-6">
-              Empowering the next generation of entrepreneurs through innovation, mentorship, and comprehensive support.
-            </p>
-            <div className="flex space-x-4">
-              <Link href="https://www.linkedin.com/in/curaj-incubation-foundation-39b74a34b" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white hover:bg-gray-800">
-                  <Linkedin className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="https://www.facebook.com/curajofficial" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white hover:bg-gray-800">
-                  <Facebook className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="https://x.com/curajasthan" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white hover:bg-gray-800">
-                  <Twitter className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="https://www.youtube.com/channel/UCP5Wuxa3sde1gZIMwNuhEsQ" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white hover:bg-gray-800">
-                  <Youtube className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* Quick Links */}
+    <footer className="bg-navy-900 text-white">
+      {/* CTA band */}
+      <div className="border-b border-white/10">
+        <div className="container flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
           <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about" className="text-gray-400 hover:text-white transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs" className="text-gray-400 hover:text-white transition-colors">
-                  Programs
-                </Link>
-              </li>
-              <li>
-                <Link href="/startups" className="text-gray-400 hover:text-white transition-colors">
-                  Our Startups
-                </Link>
-              </li>
-              <li>
-                <Link href="/mentors" className="text-gray-400 hover:text-white transition-colors">
-                  Mentors
-                </Link>
-              </li>
-              <li>
-                <Link href="/events" className="text-gray-400 hover:text-white transition-colors">
-                  Events
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className="text-gray-400 hover:text-white transition-colors">
-                  News
-                </Link>
-              </li>
-            </ul>
+            <h2 className="text-2xl font-extrabold md:text-3xl">Have an idea worth building?</h2>
+            <p className="mt-2 text-white/65">Apply to CIF@CURAJ and get the support to take it to market.</p>
           </div>
+          <Link
+            href="/apply"
+            className="inline-flex items-center gap-2 rounded-full bg-saffron-500 px-7 py-3.5 font-semibold transition hover:bg-saffron-600"
+          >
+            Apply now <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
 
-          {/* Resources */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Resources</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/apply" className="text-gray-400 hover:text-white transition-colors">
-                  Apply Now
-                </Link>
-              </li>
-              <li>
-                <Link href="/forms" className="text-gray-400 hover:text-white transition-colors">
-                  Forms
-                </Link>
-              </li>
-              <li>
-                <Link href="/guidelines" className="text-gray-400 hover:text-white transition-colors">
-                  Guidelines
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-gray-400 hover:text-white transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/support" className="text-gray-400 hover:text-white transition-colors">
-                  Support
-                </Link>
-              </li>
-              <li>
-                <Link href="/alumni" className="text-gray-400 hover:text-white transition-colors">
-                  Alumni Network
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact & Newsletter */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Stay Connected</h3>
-            <div className="space-y-4 mb-6">
-              <div className="flex items-center text-gray-400">
-                <Mail className="h-4 w-4 mr-2" />
-                <span className="text-sm">contact@curajif.in</span>
-              </div>
-              <div className="flex items-center text-gray-400">
-                <Phone className="h-4 w-4 mr-2" />
-                <span className="text-sm">+91 8890632934</span>
-              </div>
-              <div className="flex items-start text-gray-400">
-                <MapPin className="h-4 w-4 mr-2 mt-0.5" />
-                <span className="text-sm">
-                  CURAJ Incubation Foundation, SP4 Building
-                  <br />
-                  NH-8, Bandarsindari, Tehsil Kishangarh
-                  <br />
-                  Ajmer, Rajasthan 305817
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-medium mb-2">Newsletter</h4>
-              <p className="text-sm text-gray-400 mb-3">Get updates on events, programs, and success stories.</p>
-              <div className="flex space-x-2">
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="bg-gray-800 border-gray-700 text-white placeholder-gray-400"
-                />
-                <Button className="bg-blue-600 hover:bg-blue-700">Subscribe</Button>
-              </div>
-            </div>
+      <div className="container grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div>
+          <Link href="/" className="flex items-center gap-3">
+            <span className="rounded-xl bg-white p-2">
+              <img src="/CIF Logo Final.png" alt="CURAJ Incubation Foundation" className="h-10 w-auto object-contain" />
+            </span>
+            <span className="rounded-xl bg-white p-2">
+              <img src="/curaj-banner.png" alt="Central University of Rajasthan" className="h-10 w-auto object-contain" />
+            </span>
+          </Link>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+            Innovation · Incubation · Entrepreneurship. A DST–NIDHI supported incubator and BIRAC E-YUVA Centre at the
+            Central University of Rajasthan.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {socials.map(({ href, label, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white/70 ring-1 ring-white/10 transition hover:bg-saffron-500 hover:text-white hover:ring-saffron-500"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-sm text-gray-400 mb-4 md:mb-0">
-              © {new Date().getFullYear()} CURAJ Incubation Foundation. All rights reserved.
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="text-gray-400 hover:text-white transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="/accessibility" className="text-gray-400 hover:text-white transition-colors">
-                Accessibility
-              </Link>
-            </div>
+        {columns.map((col) => (
+          <div key={col.title}>
+            <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-saffron-400">{col.title}</h3>
+            <ul className="mt-5 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-white/65 transition hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+
+        <div>
+          <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-saffron-400">Reach us</h3>
+          <ul className="mt-5 space-y-4 text-sm text-white/65">
+            <li>
+              <a href="mailto:contact@curajif.in" className="flex items-center gap-3 transition hover:text-white">
+                <Mail className="h-4 w-4 shrink-0 text-white/40" /> contact@curajif.in
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918890632934" className="flex items-center gap-3 transition hover:text-white">
+                <Phone className="h-4 w-4 shrink-0 text-white/40" /> +91 88906 32934
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://maps.google.com/?q=Central+University+of+Rajasthan+Bandarsindri"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 leading-relaxed transition hover:text-white"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/40" />
+                <span>
+                  CURAJ Incubation Foundation, SP4 Building, NH-8, Bandarsindri, Tehsil Kishangarh, Ajmer, Rajasthan
+                  305817
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/50 md:flex-row">
+          <p>© {new Date().getFullYear()} CURAJ Incubation Foundation. All rights reserved.</p>
+          <a href="https://www.curaj.ac.in" target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
+            Central University of Rajasthan ↗
+          </a>
         </div>
       </div>
     </footer>

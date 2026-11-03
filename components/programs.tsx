@@ -1,98 +1,105 @@
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Users, DollarSign, BookOpen, Rocket, Briefcase, Network, ArrowRight } from "lucide-react"
+import { Users, IndianRupee, BookOpen, Rocket, Briefcase, Network, ArrowRight, Check } from "lucide-react"
+
+const programs = [
+  {
+    slug: "accelerator",
+    icon: Rocket,
+    title: "Accelerator Program",
+    description: "An intensive 3-month track to fast-track early-stage startups with mentorship, funding and resources.",
+    features: ["Weekly mentor sessions", "Seed funding support", "Demo day presentation"],
+    featured: true,
+  },
+  {
+    slug: "mentorship",
+    icon: Users,
+    title: "Mentorship Network",
+    description: "Connect with industry experts, faculty and successful founders for focused, practical guidance.",
+    features: ["1-on-1 mentoring", "Domain expertise", "Network access"],
+  },
+  {
+    slug: "funding",
+    icon: IndianRupee,
+    title: "Funding Support",
+    description: "Navigate grants, fellowships, angel investors and venture capital — including DST and BIRAC schemes.",
+    features: ["Grant applications", "Investor introductions", "Pitch preparation"],
+  },
+  {
+    slug: "workshops",
+    icon: BookOpen,
+    title: "Workshops & Training",
+    description: "Design thinking, proposal writing and business skills sessions led by practitioners.",
+    features: ["Design Thinking Workshops", "Proposal writing", "Legal & compliance"],
+  },
+  {
+    slug: "co-working",
+    icon: Briefcase,
+    title: "Co-working Space",
+    description: "A modern workspace on campus with everything your team needs to collaborate and grow.",
+    features: ["Dedicated desks", "Meeting rooms", "High-speed internet"],
+  },
+  {
+    slug: "alumni",
+    icon: Network,
+    title: "Alumni Network",
+    description: "Join a thriving community of founders and keep learning from your peers.",
+    features: ["Networking events", "Peer support", "Partnership opportunities"],
+  },
+]
 
 export default function Programs() {
-  const programs = [
-    {
-      slug: "accelerator",
-      icon: Rocket,
-      title: "Accelerator Program",
-      description:
-        "Intensive 3-month program designed to fast-track your startup with mentorship, funding, and resources.",
-      features: ["Weekly mentor sessions", "Seed funding up to $50K", "Demo day presentation"],
-    },
-    {
-      slug: "mentorship",
-      icon: Users,
-      title: "Mentorship Network",
-      description: "Connect with industry experts and successful entrepreneurs who provide guidance and support.",
-      features: ["1-on-1 mentoring", "Industry expertise", "Network access"],
-    },
-    {
-      slug: "funding",
-      icon: DollarSign,
-      title: "Funding Support",
-      description: "Access to various funding opportunities including grants, angel investors, and venture capital.",
-      features: ["Grant applications", "Investor introductions", "Pitch preparation"],
-    },
-    {
-      slug: "workshops",
-      icon: BookOpen,
-      title: "Workshops & Training",
-      description: "Regular educational sessions covering essential business skills and industry knowledge.",
-      features: ["Business development", "Marketing strategies", "Legal compliance"],
-    },
-    {
-      slug: "co-working",
-      icon: Briefcase,
-      title: "Co-working Space",
-      description: "Modern workspace with all amenities to help your team collaborate and grow.",
-      features: ["24/7 access", "Meeting rooms", "High-speed internet"],
-    },
-    {
-      slug: "alumni",
-      icon: Network,
-      title: "Alumni Network",
-      description: "Join a thriving community of successful entrepreneurs and continue learning from peers.",
-      features: ["Networking events", "Peer support", "Partnership opportunities"],
-    },
-  ]
-
   return (
-    <section className="py-16 md:py-24">
-      <div className="container px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Programs & Services</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Comprehensive support system designed to help entrepreneurs at every stage of their journey
+    <section className="bg-white py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-saffron-600">Programs &amp; services</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy-800 md:text-4xl">Support at every stage of your journey</h2>
+          <p className="mt-4 text-lg text-slate-600">
+            From a first idea to a funded company — choose the track that fits where you are today.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {programs.map((program, index) => (
-            <Card
-              key={index}
-              className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {programs.map((p) => (
+            <Link
+              key={p.slug}
+              href={`/programs/${p.slug}`}
+              className={`group relative flex flex-col rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                p.featured ? "border-transparent bg-navy-800 text-white" : "bg-white hover:border-navy-100"
+              }`}
             >
-              <CardHeader>
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                  <program.icon className="h-6 w-6 text-blue-600 group-hover:text-white" />
-                </div>
-                <CardTitle className="text-xl font-semibold">{program.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">{program.description}</p>
-                <ul className="space-y-2 mb-6">
-                  {program.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-sm text-gray-600">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={`/programs/${program.slug}`} className="w-full block">
-                  <Button
-                    variant="outline"
-                    className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600"
-                  >
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              {p.featured && (
+                <span className="absolute right-6 top-6 rounded-full bg-saffron-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
+                  Flagship
+                </span>
+              )}
+              <span
+                className={`flex h-12 w-12 items-center justify-center rounded-2xl transition ${
+                  p.featured
+                    ? "bg-white/10 text-saffron-400"
+                    : "bg-navy-50 text-navy-700 group-hover:bg-navy-700 group-hover:text-white"
+                }`}
+              >
+                <p.icon className="h-6 w-6" />
+              </span>
+              <h3 className={`mt-6 text-xl font-bold ${p.featured ? "text-white" : "text-navy-800"}`}>{p.title}</h3>
+              <p className={`mt-2 leading-relaxed ${p.featured ? "text-white/70" : "text-slate-600"}`}>{p.description}</p>
+              <ul className="mt-5 space-y-2">
+                {p.features.map((f) => (
+                  <li key={f} className={`flex items-center gap-2 text-sm ${p.featured ? "text-white/85" : "text-slate-700"}`}>
+                    <Check className={`h-4 w-4 ${p.featured ? "text-saffron-400" : "text-saffron-500"}`} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <span
+                className={`mt-auto inline-flex items-center gap-1.5 pt-7 text-sm font-semibold ${
+                  p.featured ? "text-saffron-400" : "text-navy-700 group-hover:text-saffron-600"
+                }`}
+              >
+                Explore program <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
         </div>
       </div>

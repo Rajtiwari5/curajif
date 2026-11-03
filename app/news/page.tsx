@@ -2,7 +2,8 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import NewsHero from "@/components/news-hero"
 import NewsGrid from "@/components/news-grid"
-import EventsSlideshow from "@/components/events-slideshow"
+import Opportunities from "@/components/opportunities"
+import InstagramFeed from "@/components/instagram-feed"
 
 export default function NewsPage() {
   return (
@@ -10,8 +11,9 @@ export default function NewsPage() {
       <Header />
       <main>
         <NewsHero />
-        <EventsSlideshow />
         <NewsGrid />
+        <Opportunities />
+        <InstagramFeed />
       </main>
       <Footer />
     </div>

@@ -1,110 +1,103 @@
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { FileText, UserPlus, BarChart3, Lightbulb, ArrowRight, Clock, CheckCircle } from "lucide-react"
+import { FileText, UserPlus, BarChart3, Lightbulb, ArrowRight, Clock, Phone, Mail } from "lucide-react"
+
+const forms = [
+  {
+    icon: FileText,
+    title: "Apply for incubation",
+    description: "Join our incubation program and start your entrepreneurial journey with us.",
+    status: "Open",
+    timing: "Rolling admissions",
+    tone: "bg-emerald-100 text-emerald-800",
+    link: "/apply",
+  },
+  {
+    icon: Lightbulb,
+    title: "Submit your idea",
+    description: "Share an early idea and get initial feedback from our experts.",
+    status: "Open",
+    timing: "Anytime",
+    tone: "bg-emerald-100 text-emerald-800",
+    link: "/submit-idea",
+  },
+  {
+    icon: UserPlus,
+    title: "Event registration",
+    description: "Register for upcoming workshops, events and networking sessions.",
+    status: "Open",
+    timing: "Event-based",
+    tone: "bg-sky-100 text-sky-800",
+    link: "/registration",
+  },
+  {
+    icon: BarChart3,
+    title: "Stage & status update",
+    description: "Current incubatees can report progress and milestone achievements.",
+    status: "Incubatees",
+    timing: "Monthly",
+    tone: "bg-violet-100 text-violet-800",
+    link: "/stage-status",
+  },
+]
 
 export default function Forms() {
-  const forms = [
-    {
-      icon: FileText,
-      title: "Application Form",
-      description: "Apply to join our incubation program and start your entrepreneurial journey with us.",
-      status: "Open",
-      deadline: "Rolling Admissions",
-      color: "bg-green-100 text-green-800",
-      link: "/apply",
-    },
-    {
-      icon: UserPlus,
-      title: "Registration Form",
-      description: "Register for upcoming workshops, events, and networking sessions.",
-      status: "Open",
-      deadline: "Event-based",
-      color: "bg-blue-100 text-blue-800",
-      link: "/registration",
-    },
-    {
-      icon: BarChart3,
-      title: "Stage & Status Form",
-      description: "Current incubatees can update their startup progress and milestone achievements.",
-      status: "Members Only",
-      deadline: "Monthly",
-      color: "bg-purple-100 text-purple-800",
-      link: "/stage-status",
-    },
-    {
-      icon: Lightbulb,
-      title: "Submit Your Idea",
-      description: "Have a brilliant idea? Share it with us and get initial feedback from our experts.",
-      status: "Open",
-      deadline: "Anytime",
-      color: "bg-yellow-100 text-yellow-800",
-      link: "/submit-idea",
-    },
-  ]
-
   return (
-    <section className="py-16 md:py-24">
-      <div className="container px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Resources & Forms</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Access essential forms and resources to engage with our incubation center
-          </p>
+    <section className="bg-white py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-saffron-600">Get involved</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-navy-800 md:text-4xl">Start your journey with us</h2>
+          <p className="mt-4 text-lg text-slate-600">Pick the form that fits — it only takes a few minutes.</p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mx-auto">
-          {forms.map((form, index) => (
-            <Card
-              key={index}
-              className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col"
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {forms.map((f) => (
+            <Link
+              key={f.title}
+              href={f.link}
+              className="group flex flex-col rounded-3xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-navy-100 hover:shadow-xl"
             >
-              <CardHeader>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
-                    <form.icon className="h-6 w-6 text-gray-600 group-hover:text-white" />
-                  </div>
-                  <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${form.color}`}
-                  >
-                    {form.status}
-                  </span>
-                </div>
-                <CardTitle className="text-xl font-semibold">{form.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col flex-1">
-                <div className="flex-1 flex flex-col">
-                  <p className="text-gray-600 mb-4 min-h-[56px]">{form.description}</p>
-                  <div className="flex items-center text-sm text-gray-500 mb-6 mt-auto">
-                    <Clock className="h-4 w-4 mr-2" />
-                    <span>Deadline: {form.deadline}</span>
-                  </div>
-                </div>
-                <Link href={form.link} className="block mt-auto">
-                  <Button className="w-full group-hover:bg-blue-600 group-hover:border-blue-600">
-                    Access Form
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              <div className="flex items-center justify-between">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 text-navy-700 transition group-hover:bg-saffron-500 group-hover:text-white">
+                  <f.icon className="h-6 w-6" />
+                </span>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${f.tone}`}>{f.status}</span>
+              </div>
+              <h3 className="mt-6 text-lg font-bold text-navy-800">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.description}</p>
+              <div className="mt-auto flex items-center justify-between pt-6 text-sm">
+                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                  <Clock className="h-4 w-4" /> {f.timing}
+                </span>
+                <ArrowRight className="h-5 w-5 text-navy-700 transition group-hover:translate-x-1 group-hover:text-saffron-600" />
+              </div>
+            </Link>
           ))}
         </div>
 
-        {/* Additional Resources */}
-        <div className="mt-16 bg-blue-50 rounded-lg p-8">
-          <div className="text-center">
-            <CheckCircle className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">Need Help?</h3>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Our team is here to assist you with any questions about the application process, program requirements, or
-              general inquiries about our incubation center.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg">Contact Support</Button>
-              <Button size="lg" variant="outline" className="bg-white">
-                Schedule a Call
-              </Button>
+        <div className="relative mt-16 overflow-hidden rounded-3xl bg-gradient-to-br from-navy-700 to-navy-900 px-8 py-12 text-white md:px-14">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-saffron-500/25 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-xl">
+              <h3 className="text-2xl font-extrabold md:text-3xl">Not sure where to start?</h3>
+              <p className="mt-3 text-white/75">
+                Our team can help with the application process, program requirements or anything about the incubation
+                centre.
+              </p>
+            </div>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron-500 px-6 py-3 font-semibold transition hover:bg-saffron-600"
+              >
+                <Mail className="h-4 w-4" /> Contact us
+              </Link>
+              <a
+                href="tel:+918890632934"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10"
+              >
+                <Phone className="h-4 w-4" /> +91 88906 32934
+              </a>
             </div>
           </div>
         </div>

@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,243 +12,226 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Search, User, Menu, GraduationCap } from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Menu, ArrowRight, Instagram, Rocket, Users, IndianRupee, BookOpen, Info, UserRound, Building2 } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { INSTAGRAM_URL } from "@/lib/updates"
+
+const aboutLinks = [
+  { href: "/about", title: "About Us", desc: "Our story, mission and vision", icon: Info },
+  { href: "/team", title: "Our Team", desc: "Mentors, advisors and staff", icon: UserRound },
+  { href: "/facilities", title: "Facilities", desc: "Labs, workspace and resources", icon: Building2 },
+]
+
+const programLinks = [
+  { href: "/programs/accelerator", title: "Accelerator", desc: "Intensive support for early-stage startups", icon: Rocket },
+  { href: "/programs/mentorship", title: "Mentorship", desc: "Guidance from industry and faculty experts", icon: Users },
+  { href: "/programs/funding", title: "Funding Support", desc: "Grants, seed funds and investor access", icon: IndianRupee },
+  { href: "/programs/workshops", title: "Workshops", desc: "Design thinking, proposals and skills", icon: BookOpen },
+]
+
+const simpleLinks = [
+  { href: "/news", label: "News" },
+  { href: "/partners", label: "Partners" },
+  { href: "/contact", label: "Contact" },
+]
+
+function MegaItem({ href, title, desc, icon: Icon }: (typeof aboutLinks)[number]) {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <Link
+          href={href}
+          className="flex gap-3 rounded-lg p-3 transition-colors hover:bg-navy-50 focus:bg-navy-50 focus:outline-none"
+        >
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy-700">
+            <Icon className="h-4 w-4" />
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-navy-800">{title}</span>
+            <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{desc}</span>
+          </span>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  )
+}
 
 export default function Header() {
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href))
+
+  const pill = (active: boolean) =>
+    cn(
+      "inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors",
+      active ? "bg-navy-50 text-navy-800" : "text-slate-600 hover:bg-navy-50 hover:text-navy-800",
+    )
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-      <div className="container flex h-16 items-center justify-between px-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
-          <img 
-            src="/CIF Logo Final.png" 
-            alt="CURAJIF Logo" 
-            className="h-12 w-auto object-contain opacity-90" 
-          />
-          {/* <span className="text-xl font-bold text-gray-900">CIF</span> */}
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-md transition-shadow supports-[backdrop-filter]:bg-white/75",
+        scrolled ? "shadow-[0_6px_24px_-12px_rgba(16,30,69,0.25)]" : "border-transparent",
+      )}
+    >
+      <div className="container flex h-[72px] items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3" aria-label="CURAJ Incubation Foundation — home">
+          <img src="/CIF Logo Final.png" alt="" className="h-11 w-auto object-contain" />
+          <span className="hidden leading-tight sm:block">
+            <span className="block text-[15px] font-bold text-navy-800">CURAJ Incubation Foundation</span>
+            <span className="block text-xs font-medium text-muted-foreground">Central University of Rajasthan</span>
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
         <NavigationMenu className="hidden lg:flex">
-          <NavigationMenuList>
+          <NavigationMenuList className="gap-1">
             <NavigationMenuItem>
-              <Link href="/" legacyBehavior passHref>
-                <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
+              <NavigationMenuLink asChild>
+                <Link href="/" className={pill(isActive("/"))}>
                   Home
-                </NavigationMenuLink>
-              </Link>
+                </Link>
+              </NavigationMenuLink>
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger>About</NavigationMenuTrigger>
+              <NavigationMenuTrigger
+                className={cn(
+                  "rounded-full bg-transparent text-slate-600 hover:bg-navy-50 hover:text-navy-800 data-[state=open]:bg-navy-50",
+                  aboutLinks.some((l) => isActive(l.href)) && "bg-navy-50 text-navy-800",
+                )}
+              >
+                About
+              </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-3">
-                    <NavigationMenuLink asChild>
-                      <a
-                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                        href="/"
-                      >
-                        <img 
-                          src="/ISC logo .png" 
-                          alt="CURAJIF Logo" 
-                          className="h-16 w-auto object-contain rounded-full mx-auto" 
-                        />
+                <div className="grid w-[540px] grid-cols-[200px_1fr] gap-3 p-4">
+                  <Link
+                    href="/about"
+                    className="flex flex-col justify-end rounded-lg bg-gradient-to-br from-navy-700 to-navy-900 p-5 text-white"
+                  >
+                    <img src="/ISC logo .png" alt="" className="mb-auto h-12 w-12 rounded-full bg-white object-contain p-1" />
+                    <span className="mt-8 text-base font-semibold">Our Mission</span>
+                    <span className="mt-1 text-xs leading-snug text-white/75">
+                      Building a strong innovation ecosystem at CURAJ and across Rajasthan.
+                    </span>
+                  </Link>
+                  <ul className="space-y-1">
+                    {aboutLinks.map((l) => (
+                      <MegaItem key={l.href} {...l} />
+                    ))}
+                  </ul>
+                </div>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
 
-                        <div className="mb-2 mt-4 text-lg font-medium text-center">Our Mission</div>
-                        <p className="text-sm leading-tight text-muted-foreground text-center">
-                          Empowering the next generation of entrepreneurs through innovation and support.
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger
+                className={cn(
+                  "rounded-full bg-transparent text-slate-600 hover:bg-navy-50 hover:text-navy-800 data-[state=open]:bg-navy-50",
+                  isActive("/programs") && "bg-navy-50 text-navy-800",
+                )}
+              >
+                Programs
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[560px] grid-cols-2 gap-1 p-4">
+                  {programLinks.map((l) => (
+                    <MegaItem key={l.href} {...l} />
+                  ))}
+                  <li className="col-span-2 mt-1 border-t pt-3">
                     <NavigationMenuLink asChild>
-                      <a
-                        href="/about"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">About Us</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          Learn about our history and vision
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/team"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Our Team</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          Meet our experienced mentors and staff
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/facilities"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Facilities</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          State-of-the-art workspace and resources
-                        </p>
-                      </a>
+                      <Link href="/programs" className="inline-flex items-center px-3 text-sm font-semibold text-navy-700 hover:text-saffron-600">
+                        View all programs <ArrowRight className="ml-1 h-4 w-4" />
+                      </Link>
                     </NavigationMenuLink>
                   </li>
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
 
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Programs</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/programs/accelerator"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Accelerator Program</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          3-month intensive program for early-stage startups
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/programs/mentorship"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Mentorship</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          One-on-one guidance from industry experts
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/programs/funding"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Funding Support</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          Access to seed funding and investor networks
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/programs/workshops"
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                      >
-                        <div className="text-sm font-medium leading-none">Workshops</div>
-                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                          Regular skill-building sessions and masterclasses
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link href="/news" legacyBehavior passHref>
-                <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                  News
+            {simpleLinks.map((l) => (
+              <NavigationMenuItem key={l.href}>
+                <NavigationMenuLink asChild>
+                  <Link href={l.href} className={pill(!!isActive(l.href))}>
+                    {l.label}
+                  </Link>
                 </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link href="/partners" legacyBehavior passHref>
-                <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                  Partners
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link href="/contact" legacyBehavior passHref>
-                <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                  Contact
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
+              </NavigationMenuItem>
+            ))}
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Utility Icons */}
-        <div className="flex items-center space-x-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-            className="hidden md:inline-flex"
+        <div className="flex items-center gap-2">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Instagram"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-navy-50 hover:text-navy-800 md:inline-flex"
           >
-            <Search className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" size="icon" className="hidden md:inline-flex">
-            <User className="h-4 w-4" />
+            <Instagram className="h-[18px] w-[18px]" />
+          </a>
+          <Button asChild className="hidden rounded-full bg-saffron-500 px-5 font-semibold text-white shadow-sm hover:bg-saffron-600 sm:inline-flex">
+            <Link href="/apply">
+              Apply now <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
           </Button>
 
-          {/* Mobile Menu */}
-          <Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="h-4 w-4" />
+              <Button variant="ghost" size="icon" className="rounded-full lg:hidden" aria-label="Open menu">
+                <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col space-y-4">
-                <Link href="/" className="text-lg font-medium">
+            <SheetContent side="right" className="w-[300px] overflow-y-auto sm:w-[360px]">
+              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              <nav className="mt-6 flex flex-col" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+                <Link href="/" className={cn("rounded-lg px-3 py-2.5 text-base font-semibold", isActive("/") ? "bg-navy-50 text-navy-800" : "text-slate-700")}>
                   Home
                 </Link>
-                <Link href="/about" className="text-lg font-medium">
-                  About
+                <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">About</p>
+                {aboutLinks.map((l) => (
+                  <Link key={l.href} href={l.href} className={cn("rounded-lg px-3 py-2.5 text-[15px] font-medium", isActive(l.href) ? "bg-navy-50 text-navy-800" : "text-slate-700")}>
+                    {l.title}
+                  </Link>
+                ))}
+                <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Programs</p>
+                <Link href="/programs" className={cn("rounded-lg px-3 py-2.5 text-[15px] font-medium", pathname === "/programs" ? "bg-navy-50 text-navy-800" : "text-slate-700")}>
+                  All programs
                 </Link>
-                <Link href="/programs" className="text-lg font-medium">
-                  Programs
-                </Link>
-                <Link href="/news" className="text-lg font-medium">
-                  News
-                </Link>
-                <Link href="/partners" className="text-lg font-medium">
-                  Partners
-                </Link>
-                <Link href="/contact" className="text-lg font-medium">
-                  Contact
-                </Link>
+                {programLinks.map((l) => (
+                  <Link key={l.href} href={l.href} className={cn("rounded-lg px-3 py-2.5 text-[15px] font-medium", isActive(l.href) ? "bg-navy-50 text-navy-800" : "text-slate-700")}>
+                    {l.title}
+                  </Link>
+                ))}
+                <div className="my-4 border-t" />
+                {simpleLinks.map((l) => (
+                  <Link key={l.href} href={l.href} className={cn("rounded-lg px-3 py-2.5 text-base font-semibold", isActive(l.href) ? "bg-navy-50 text-navy-800" : "text-slate-700")}>
+                    {l.label}
+                  </Link>
+                ))}
+                <Button asChild className="mt-6 rounded-full bg-saffron-500 font-semibold hover:bg-saffron-600">
+                  <Link href="/apply">
+                    Apply for incubation <ArrowRight className="ml-1.5 h-4 w-4" />
+                  </Link>
+                </Button>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium text-slate-700">
+                  <Instagram className="h-4 w-4" /> Follow @curaj_ifs
+                </a>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
       </div>
-
-      {/* Search Bar */}
-      {isSearchOpen && (
-        <div className="border-t bg-white p-4">
-          <div className="container">
-            <Input type="search" placeholder="Search..." className="max-w-md" autoFocus />
-          </div>
-        </div>
-      )}
     </header>
   )
 }

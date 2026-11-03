@@ -9,8 +9,33 @@ const config: Config = {
     "*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
+  	container: {
+  		center: true,
+  		padding: '1rem',
+  		screens: { '2xl': '1280px' },
+  	},
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  		},
   		colors: {
+  			navy: {
+  				DEFAULT: '#16295C',
+  				50: '#EEF2FB',
+  				100: '#DCE4F6',
+  				600: '#1E3A8A',
+  				700: '#16295C',
+  				800: '#101E45',
+  				900: '#0A1430',
+  			},
+  			saffron: {
+  				DEFAULT: '#F28C18',
+  				50: '#FFF6EB',
+  				100: '#FEE9CC',
+  				400: '#F7A43E',
+  				500: '#F28C18',
+  				600: '#D9730B',
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

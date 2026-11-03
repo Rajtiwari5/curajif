@@ -1,10 +1,12 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
-import { ExternalLink } from "lucide-react"
+"use client"
+
 import { useState } from "react"
+import Image from "next/image"
+import { ArrowUpRight, Building2 } from "lucide-react"
 
 export default function Startups() {
+  const [showAll, setShowAll] = useState(false)
+
   const startups = [
     {
       name: "MaheTri Private Limited",
@@ -80,70 +82,69 @@ export default function Startups() {
     }
   ]
 
+  const visible = showAll ? startups : startups.slice(0, 6)
+
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
-      <div className="container px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Success Stories</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Meet the innovative startups that have grown and thrived through our incubation program
+    <section className="bg-slate-50 py-20 md:py-28">
+      <div className="container">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-saffron-600">Our portfolio</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-navy-800 md:text-4xl">Startups we&apos;re proud of</h2>
+            <p className="mt-4 text-lg text-slate-600">
+              Founders who grew through CIF@CURAJ — across biotech, AI, security, wellness, travel and more.
+            </p>
+          </div>
+          <p className="text-sm font-semibold text-navy-700">
+            <span className="text-3xl font-extrabold text-navy-800">52+</span> startups incubated
           </p>
         </div>
 
-        {(() => {
-          const [showAll, setShowAll] = useState(false)
-          const visibleStartups = showAll ? startups : startups.slice(0, 3)
-          return (
-            <>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {visibleStartups.map((startup, index) => (
-                  <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <CardContent className="p-6">
-                      <div className="flex items-center mb-4">
-                        <Image
-                          src={startup.logo || "/placeholder.svg"}
-                          alt={`${startup.name} logo`}
-                          width={60}
-                          height={60}
-                          className="rounded-lg mr-4"
-                        />
-                        <div>
-                          <h3 className="text-xl font-semibold text-gray-900">{startup.name}</h3>
-                          <div className="flex items-center space-x-2 text-sm text-gray-500">
-                            <span>{startup.category}</span>
-                            <span>•</span>
-                            <span>Founded {startup.founded}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="text-gray-600 mb-4 line-clamp-3">{startup.description}</p>
-
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                          {startup.status}
-                        </span>
-                        <a href={startup.link} target="_blank" rel="noopener noreferrer">
-                          <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                            <ExternalLink className="h-4 w-4" />
-                          </Button>
-                        </a>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              {!showAll && (
-                <div className="text-center mt-12">
-                  <Button size="lg" variant="outline" onClick={() => setShowAll(true)}>
-                    View All Startups
-                  </Button>
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visible.map((s) => (
+            <a
+              key={s.name}
+              href={s.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-3xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-navy-100 hover:shadow-xl"
+            >
+              <div className="flex items-start gap-4">
+                <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-white p-2">
+                  {s.logo ? (
+                    <Image src={s.logo} alt={`${s.name} logo`} fill sizes="64px" className="object-contain p-1.5" />
+                  ) : (
+                    <Building2 className="h-6 w-6 text-slate-400" />
+                  )}
                 </div>
-              )}
-            </>
-          )
-        })()}
+                <div className="min-w-0">
+                  <h3 className="line-clamp-2 font-bold capitalize leading-snug text-navy-800">{s.name.toLowerCase()}</h3>
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">
+                    {s.category} · Since {s.founded}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-slate-600">{s.description}</p>
+              <div className="mt-auto flex items-center justify-between pt-6">
+                <span className="rounded-full bg-navy-50 px-3 py-1 text-xs font-semibold text-navy-700">{s.status}</span>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 group-hover:text-saffron-600">
+                  Visit <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {startups.length > 6 && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="rounded-full border-2 border-navy-700 px-7 py-3 font-semibold text-navy-700 transition hover:bg-navy-700 hover:text-white"
+            >
+              {showAll ? "Show fewer" : `View all ${startups.length} startups`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

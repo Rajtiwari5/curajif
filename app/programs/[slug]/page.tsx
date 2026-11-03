@@ -13,7 +13,7 @@ const programsData = [
     icon: Rocket,
     title: "Accelerator Program",
     description: "Intensive 3-month program designed to fast-track your startup with mentorship, funding, and resources.",
-    features: ["Weekly mentor sessions", "Seed funding up to $50K", "Demo day presentation", "Workspace access", "Legal & compliance aid", "Cloud credits"],
+    features: ["Weekly mentor sessions", "Seed funding support", "Demo day presentation", "Workspace access", "Legal & compliance aid", "Cloud credits"],
     longDescription: "Our Accelerator Program is designed for early-stage startups looking to scale rapidly. Over the course of 3 months, you'll receive intensive mentorship, workspace, and access to our extensive network of investors and industry experts. We focus on product-market fit, scalable growth strategies, and fundraising preparation to ensure your venture is ready for the next level.",
     image: "/img14.jpg",
     stats: [

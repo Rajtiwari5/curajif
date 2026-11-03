@@ -1,26 +1,29 @@
-"use client"
 import Header from "@/components/header"
+import NewsTicker from "@/components/news-ticker-smooth"
 import Hero from "@/components/hero"
+import TrustBar from "@/components/trust-bar"
 import About from "@/components/about"
+import Opportunities from "@/components/opportunities"
 import Programs from "@/components/programs"
 import Startups from "@/components/startups"
+import InstagramFeed from "@/components/instagram-feed"
 import Forms from "@/components/forms"
-import News from "@/components/news"
 import Footer from "@/components/footer"
-import NewsTicker from "@/components/news-ticker-smooth"
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      <Header />
       <NewsTicker />
+      <Header />
       <main>
         <Hero />
+        <TrustBar />
         <About />
+        <Opportunities />
         <Programs />
         <Startups />
+        <InstagramFeed />
         <Forms />
-        <News />
       </main>
       <Footer />
     </div>

@@ -1,240 +1,169 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Sparkles, BadgeCheck, CalendarClock } from "lucide-react"
+import { updates, formatDate, isOpen } from "@/lib/updates"
+
+const slides = [
+  { image: "/img6.jpg", caption: "Founders and student innovators at CIF@CURAJ" },
+  { image: "/img2.jpg", caption: "National Symposium on Startup & Entrepreneurship" },
+  { image: "/img11.jpg", caption: "Innovation events at the CURAJ auditorium" },
+  { image: "/WhatsApp Image 2025-08-25 at 15.18.33_0b161782.jpg", caption: "Showcasing innovation and startup ecosystems in India" },
+  { image: "/img14.jpg", caption: "Startup expo and poster sessions" },
+  { image: "/img7.jpg", caption: "Recognising our innovators" },
+]
+
+const stats = [
+  { value: "52+", label: "Startups incubated" },
+  { value: "₹7.95 Cr+", label: "Funding facilitated" },
+  { value: "300+", label: "Ideas developed" },
+  { value: "83%", label: "Success rate" },
+]
 
 export default function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const [touchStart, setTouchStart] = useState(0)
-  const [touchEnd, setTouchEnd] = useState(0)
-  const slideRef = useRef<HTMLDivElement>(null)
+  const [current, setCurrent] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const touchX = useRef<number | null>(null)
+  const openCall = updates.find((u) => isOpen(u))
 
-  const slides = [
-    {
-      image: "/img1.jpg",
-      alt: "Modern co-working space with entrepreneurs collaborating",
-    },
-    {
-      image: "/WhatsApp Image 2025-08-25 at 15.18.33_0b161782.jpg",
-      alt: "Innovation and Startup Ecosystem in India",
-    },
-    {
-      image: "/img17.jpg",
-      alt: "Innovation lab with cutting-edge technology",
-    },
-    {
-      image: "/img14.jpg",
-      alt: "Startup pitch presentation in progress",
-    },
-    {
-      image: "/WhatsApp Image 2025-08-25 at 14.55.44_8feddaf7.jpg",
-      alt: "Entrepreneurs in Action 2023",
-    },
-    {
-      image: "/img2.jpg",
-      alt: "Mentorship session between expert and entrepreneur",
-    },
-    {
-      image: "/img16.jpg",
-      alt: "Team meeting in modern conference room",
-    },
-    
-    
-  ]
-// Auto-advance slides
-useEffect(() => {
-  if (!isAutoPlaying) return
-  const timer = setInterval(() => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length)
-  }, 4000)
-  return () => clearInterval(timer)
-}, [slides.length, isAutoPlaying])
+  useEffect(() => {
+    if (!playing) return
+    const t = setInterval(() => setCurrent((p) => (p + 1) % slides.length), 5000)
+    return () => clearInterval(t)
+  }, [playing])
 
-const nextSlide = () => {
-  setCurrentSlide((prev) => (prev + 1) % slides.length)
-}
+  const go = (d: number) => setCurrent((p) => (p + d + slides.length) % slides.length)
 
-const prevSlide = () => {
-  setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
-}
-
-// Touch handlers for mobile swipe
-const handleTouchStart = (e: React.TouchEvent) => {
-  setTouchStart(e.targetTouches[0].clientX)
-}
-
-const handleTouchMove = (e: React.TouchEvent) => {
-  setTouchEnd(e.targetTouches[0].clientX)
-}
-
-const handleTouchEnd = () => {
-  if (!touchStart || !touchEnd) return
-  const distance = touchStart - touchEnd
-  const isLeftSwipe = distance > 50
-  const isRightSwipe = distance < -50
-
-  if (isLeftSwipe) {
-    nextSlide()
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+    touchX.current = null
   }
-  if (isRightSwipe) {
-    prevSlide()
-  }
-}
 
-const toggleAutoPlay = () => {
-  setIsAutoPlaying(!isAutoPlaying)
-}
+  return (
+    <section className="relative isolate overflow-hidden bg-navy-900 text-white">
+      {/* Campus backdrop */}
+      <Image src="/admin-building.jpg" alt="" fill priority className="-z-20 object-cover opacity-30" sizes="100vw" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(242,140,24,0.22),transparent_45%),linear-gradient(110deg,#0A1430_15%,rgba(16,30,69,0.92)_55%,rgba(16,30,69,0.75))]" />
 
-return (
-  <section className="py-8 bg-gradient-to-br from-gray-50 to-white">
-    <div className="container px-4">
-      {/* Mobile-first layout */}
-      <div className="space-y-8 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center lg:space-y-0">
-        {/* Content Side - Appears first on mobile */}
-        <div className="space-y-6 md:space-y-8 text-center lg:text-left">
-          <div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
-              CURAJ Incubation Foundation
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-6 md:mb-8 leading-relaxed px-4 sm:px-0">
-              Transforming innovative ideas into successful startups through mentorship, funding, and world-class
-              resources
-            </p>
+      <div className="container grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+        {/* Copy */}
+        <div className="text-center lg:text-left">
+          <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+              <BadgeCheck className="h-3.5 w-3.5 text-saffron-400" /> DST–NIDHI supported
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5 text-saffron-400" /> BIRAC E-YUVA Centre
+            </span>
           </div>
 
-          {/* Mobile-optimized Stats */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 py-4 md:py-6 border-y border-gray-200 mx-4 sm:mx-0">
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-1">52+</div>
-              <div className="text-xs sm:text-sm text-gray-600">Startups</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-1">83%</div>
-              <div className="text-xs sm:text-sm text-gray-600">Success Rate</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-1">₹7.95Cr+</div>
-              <div className="text-xs sm:text-sm text-gray-600">Funding</div>
-            </div>
-          </div>
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
+            Where bold ideas from Rajasthan become{" "}
+            <span className="bg-gradient-to-r from-saffron-400 to-amber-200 bg-clip-text text-transparent">thriving startups</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75 lg:mx-0">
+            CURAJ Incubation Foundation at the Central University of Rajasthan backs students, researchers and regional
+            founders with incubation, mentoring, funding access and prototyping support.
+          </p>
 
-          {/* Mobile-optimized CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 px-4 sm:px-0">
-            <Link href="/apply">
-            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 text-base sm:px-8">
-              Apply Now
-              <ArrowRight className="ml-2 h-4 w-4" />
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <Button asChild size="lg" className="h-12 rounded-full bg-saffron-500 px-7 text-base font-semibold text-white hover:bg-saffron-600">
+              <Link href="/apply">
+                Apply for incubation <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
-            </Link>
-            <Link href="/about">
-              <Button size="lg" variant="outline" className="px-6 py-3 text-base sm:px-8 bg-transparent">
-                Learn More
-              </Button>
-            </Link>
+            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-white/30 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white">
+              <Link href="/submit-idea">Submit your idea</Link>
+            </Button>
           </div>
+
+          <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col bg-navy-900/60 px-4 py-4 backdrop-blur">
+                <dt className="order-2 text-xs font-medium text-white/60">{s.label}</dt>
+                <dd className="text-2xl font-extrabold tracking-tight text-white">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Slideshow Side - Mobile optimized */}
-        <div className="relative">
+        {/* Gallery */}
+        <div className="relative mx-auto mt-6 w-full max-w-xl lg:mt-0 lg:max-w-none">
+          <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-saffron-500/30 via-transparent to-sky-400/20 blur-2xl" />
           <div
-            ref={slideRef}
-            className="relative h-[300px] md:h-[400px] rounded-2xl overflow-hidden shadow-2xl"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/15 shadow-2xl"
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={onTouchEnd}
+            aria-roledescription="carousel"
           >
-            {/* Main Image */}
-            <div className="relative h-full">
+            {slides.map((s, i) => (
               <Image
-                src={slides[currentSlide].image || "/placeholder.svg"}
-                alt={slides[currentSlide].alt}
+                key={s.image}
+                src={s.image}
+                alt={s.caption}
                 fill
-                className="object-cover transition-all duration-700 ease-in-out"
-                priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className={`object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+                priority={i === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-            </div>
-
-            {/* Mobile-friendly Navigation */}
-            <button
-              onClick={prevSlide}
-              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 active:scale-95"
-              aria-label="Previous image"
-            >
-              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 text-gray-700" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 active:scale-95"
-              aria-label="Next image"
-            >
-              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-gray-700" />
-            </button>
-
-            {/* Auto-play toggle for mobile */}
-            <button
-              onClick={toggleAutoPlay}
-              className="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 active:scale-95 md:hidden"
-              aria-label={isAutoPlaying ? "Pause slideshow" : "Play slideshow"}
-            >
-              {isAutoPlaying ? (
-                <Pause className="h-3 w-3 sm:h-4 sm:w-4 text-gray-700" />
-              ) : (
-                <Play className="h-3 w-3 sm:h-4 sm:w-4 text-gray-700" />
-              )}
-            </button>
-
-            {/* Mobile-optimized Slide Indicators */}
-            <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex space-x-1.5 sm:space-x-2">
-              {slides.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`h-1.5 sm:h-2 rounded-full transition-all duration-200 ${
-                    index === currentSlide ? "bg-white w-6 sm:w-8" : "bg-white/60 w-1.5 sm:w-2"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-
-            {/* Swipe indicator for mobile */}
-            <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 text-white/80 text-xs sm:text-sm md:hidden">
-              Swipe to navigate
-            </div>
-          </div>
-
-          {/* Mobile-optimized Thumbnail Strip - Hidden on very small screens */}
-          <div className="hidden sm:flex space-x-2 p-2 mt-3 md:mt-4 overflow-x-auto pb-2 scrollbar-hide">
-            {slides.map((slide, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`relative flex-shrink-0 w-12 h-9 sm:w-16 sm:h-12 rounded-md lg:rounded-lg overflow-hidden transition-all duration-200 ${
-                  index === currentSlide ? "ring-2 ring-blue-600 scale-105" : "opacity-60 hover:opacity-100"
-                }`}
-                aria-label={`View slide ${index + 1}`}
-              >
-                <Image
-                  src={slide.image || "/placeholder.svg"}
-                  alt={slide.alt}
-                  fill
-                  className="object-cover"
-                  sizes="64px"
-                />
-              </button>
             ))}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-5 pt-16">
+              <p className="text-sm font-medium text-white/90">{slides[current].caption}</p>
+              <div className="mt-3 flex items-center justify-between">
+                <div className="flex gap-1.5">
+                  {slides.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setCurrent(i)}
+                      aria-label={`Show slide ${i + 1}`}
+                      className={`h-1.5 rounded-full transition-all ${i === current ? "w-7 bg-saffron-400" : "w-1.5 bg-white/50 hover:bg-white"}`}
+                    />
+                  ))}
+                </div>
+                <div className="flex gap-1.5">
+                  {[
+                    { onClick: () => go(-1), label: "Previous slide", icon: ChevronLeft },
+                    { onClick: () => setPlaying((p) => !p), label: playing ? "Pause slideshow" : "Play slideshow", icon: playing ? Pause : Play },
+                    { onClick: () => go(1), label: "Next slide", icon: ChevronRight },
+                  ].map(({ onClick, label, icon: Icon }) => (
+                    <button
+                      key={label}
+                      onClick={onClick}
+                      aria-label={label}
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
+
+          {openCall && (
+            <Link
+              href="#opportunities"
+              className="group absolute -top-7 left-4 right-4 z-10 flex items-center gap-3 rounded-2xl bg-white p-4 text-navy-800 shadow-xl ring-1 ring-black/5 transition hover:-translate-y-0.5 sm:left-auto sm:right-6 sm:max-w-xs"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-50 text-saffron-600">
+                <CalendarClock className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-saffron-600">Now open</span>
+                <span className="block truncate text-sm font-semibold">{openCall.title}</span>
+                <span className="block text-xs text-muted-foreground">Apply by {formatDate(openCall.deadline!)}</span>
+              </span>
+              <ArrowRight className="ml-auto h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
+            </Link>
+          )}
         </div>
       </div>
-    </div>
-  </section>
-)
+    </section>
+  )
 }
