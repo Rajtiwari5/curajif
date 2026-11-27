@@ -32,11 +32,55 @@ export interface Update {
   slides?: number
   /** Post image saved in /public/instagram (first slide / reel cover). */
   image?: { w: number; h: number }
+  /** File extension of the saved image (default "webp"). */
+  ext?: "webp" | "jpg"
 }
 
-export const postImage = (u: Pick<Update, "id">) => `/instagram/${u.id}.webp`
+export const postImage = (u: Pick<Update, "id" | "ext">) => `/instagram/${u.id}.${u.ext ?? "webp"}`
 
 export const updates: Update[] = [
+  {
+    id: "DgKW00bk0of",
+    image: { w: 640, h: 480 },
+    ext: "jpg",
+    kind: "p",
+    date: "2026-11-25",
+    category: "Achievement",
+    title: "EkoNeko pitched at the Google Startup Buildathon, Gurugram",
+    summary:
+      "Incubated startup EkoNeko represented CURAJ Incubation Foundation at the Google Startup Buildathon – Regional Showcase in Gurugram, pitching its idea and connecting with innovators from across the region.",
+    poster: { kicker: "Startup showcase", headline: "Google Startup Buildathon", sub: "Regional Showcase · Gurugram", theme: "paper" },
+  },
+  {
+    id: "DfrAWGezwKd",
+    image: { w: 640, h: 800 },
+    ext: "jpg",
+    kind: "reel",
+    date: "2026-11-12",
+    category: "Achievement",
+    title: "Avinya Vegan Leather showcased at ESTIC 2026",
+    summary:
+      "CIF-supported startup Avinya Vegan Leather presented its eco-friendly vegan leather made from wheat and rice straw at the Emerging Science, Technology and Innovation Conclave (ESTIC 2026). Dr. Akhil Agrawal, Director, CURAJ Incubation Foundation, was invited to the conclave.",
+    highlights: [
+      "Vegan leather from agricultural waste (wheat & rice straw)",
+      "Sustainable products and environmental conservation",
+    ],
+    poster: { kicker: "Reel · ESTIC 2026", headline: "Avinya Vegan Leather", sub: "Leather from agricultural waste", theme: "teal" },
+  },
+  {
+    id: "DfoZUWPRuUp",
+    image: { w: 1080, h: 1350 },
+    ext: "jpg",
+    kind: "p",
+    date: "2026-11-11",
+    category: "Announcement",
+    title: "Prototyping & fabrication lab open to innovators",
+    summary:
+      "Students, researchers and aspiring entrepreneurs can use CIF's prototyping and fabrication facilities to turn ideas into real-world prototypes.",
+    highlights: ["3D Printer", "Laser Engraver", "CNC Router"],
+    cta: { label: "See our facilities", href: "/facilities" },
+    poster: { kicker: "Did you know?", headline: "Prototyping & fabrication", sub: "3D printer · laser engraver · CNC router", theme: "paper" },
+  },
   {
     id: "DfHG5u7Rzdq",
     image: { w: 478, h: 598 },
@@ -334,7 +378,7 @@ export const fellowships = [
 export const leadership = [
   {
     name: "Dr. Akhil Agrawal",
-    role: "In-charge, CIF@CURAJ · Director, BIRAC E-YUVA Centre",
+    role: "Director, CURAJ Incubation Foundation · Director, BIRAC E-YUVA Centre",
     detail: "Head, Department of Microbiology, CURAJ",
     email: "akhilagrawal@curaj.ac.in",
     image: "/img21.jpg",
@@ -361,5 +405,5 @@ export const milestones = [
   { year: "2024", text: "Hosted NSSE-2024, the National Symposium on Startup & Entrepreneurship." },
   { year: "Sep 2026", text: "CURAJ selected as a newly established BIRAC E-YUVA Centre; SIH 2026 student teams supported." },
   { year: "Oct 2026", text: "First E-YUVA call opened; proposal-writing workshop at Microcosm-2026 and an online sensitisation session; Team Decoders placed 2nd Runner-Up at HackerWrath 3.0." },
-  { year: "Nov 2026", text: "Recruiting the founding team of the E-YUVA Centre." },
+  { year: "Nov 2026", text: "Recruited for the E-YUVA Centre; opened the prototyping & fabrication lab (3D printer, laser engraver, CNC router); Avinya Vegan Leather at ESTIC 2026; EkoNeko at the Google Startup Buildathon." },
 ]

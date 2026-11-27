@@ -10,6 +10,7 @@ import InstagramFeed from "@/components/instagram-feed"
 import Forms from "@/components/forms"
 import Footer from "@/components/footer"
 import { EYuvaSpotlight } from "@/components/insta-sections"
+import FeaturedReel from "@/components/featured-reel"
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <EYuvaSpotlight />
         <About />
         <Opportunities />
+        <FeaturedReel />
         <Programs />
         <Startups />
         <InstagramFeed />

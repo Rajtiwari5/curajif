@@ -15,6 +15,7 @@ const categoryIcon = {
 
 function OpportunityCard({ u }: { u: Update }) {
   const open = isOpen(u)
+  const isCall = !!u.deadline
   return (
     <article
       className={`relative flex flex-col overflow-hidden rounded-3xl border p-7 transition hover:-translate-y-0.5 hover:shadow-xl ${
@@ -28,11 +29,11 @@ function OpportunityCard({ u }: { u: Update }) {
           }`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${open ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
-          {open ? "Applications open" : "Applications closed"}
+          {open ? "Applications open" : isCall ? "Applications closed" : u.category}
         </span>
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <CalendarClock className="h-3.5 w-3.5" />
-          {open ? "Apply by" : "Closed"} {formatDate(u.deadline!)}
+          {isCall ? `${open ? "Apply by" : "Closed"} ${formatDate(u.deadline!)}` : formatDate(u.date)}
         </span>
       </div>
 
@@ -50,14 +51,14 @@ function OpportunityCard({ u }: { u: Update }) {
         </ul>
       )}
 
-      {u.cta && (
+      {(u.cta || !isCall) && (
         <SmartLink
-          href={u.cta.href}
+          href={u.cta?.href ?? igLink(u)}
           className={`mt-7 inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
             open ? "bg-navy-700 text-white hover:bg-navy-800" : "border text-navy-700 hover:bg-navy-50"
           }`}
         >
-          {u.cta.label} <ArrowRight className="h-4 w-4" />
+          {u.cta?.label ?? (u.kind === "reel" ? "Watch the reel" : "View the post")} <ArrowRight className="h-4 w-4" />
         </SmartLink>
       )}
     </article>
@@ -65,11 +66,12 @@ function OpportunityCard({ u }: { u: Update }) {
 }
 
 export default function Opportunities() {
-  // One card per open call: the job opening and the fellowship call.
-  const calls = ["DfHG5u7Rzdq", "DeJci3mk5zu"]
-    .map((id) => updates.find((u) => u.id === id)!)
-    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)))
-  const recent = updates.filter((u) => !u.deadline).slice(0, 5)
+  // Two feature cards: open calls first, then the latest highlighted updates.
+  const calls = [
+    ...updates.filter((u) => isOpen(u) && u.highlights),
+    ...updates.filter((u) => !u.deadline && u.highlights),
+  ].slice(0, 2)
+  const recent = updates.filter((u) => !u.deadline && !calls.includes(u)).slice(0, 5)
 
   return (
     <section id="opportunities" className="scroll-mt-24 bg-slate-50 py-20 md:py-24">

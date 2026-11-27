@@ -14,6 +14,16 @@ export default function FacilitiesGrid() {
       features: ["Hot desks", "Dedicated desks", "Team areas", "Quiet zones"],
       category: "Workspace",
     },
+    {
+      name: "Prototyping & Fabrication Lab",
+      description: "Turn ideas into real-world prototypes with in-house fabrication machines, open to students, researchers and founders.",
+      image: "/instagram/DfoZUWPRuUp.jpg",
+      imagePosition: "50% 62%",
+      icon: Cog,
+      capacity: "Students, researchers & startups",
+      features: ["3D Printer (FDM)", "Laser Engraver", "CNC Router", "Design-to-prototype support"],
+      category: "Technology",
+    },
     // {
     //   name: "Private Offices",
     //   description: "Fully furnished private offices for growing teams that need dedicated space.",
@@ -84,7 +94,7 @@ export default function FacilitiesGrid() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
           {facilities.map((facility, index) => (
             <Card
               key={index}
@@ -95,6 +105,8 @@ export default function FacilitiesGrid() {
                   src={facility.image || "/placeholder.svg"}
                   alt={facility.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  style={{ objectPosition: (facility as { imagePosition?: string }).imagePosition ?? "center" }}
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-4 left-4">
