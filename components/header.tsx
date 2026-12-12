@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { INSTAGRAM_URL } from "@/lib/updates"
+import { updates } from "@/lib/updates"
 
 type NavItem = { label: string; href?: string; children?: { label: string; href: string }[] }
 
@@ -31,12 +31,23 @@ const NAV: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ]
 
+const latest = updates.slice(0, 4)
+
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href))
 
 export default function Header() {
   const pathname = usePathname() ?? "/"
   const [menuOpen, setMenuOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const [tick, setTick] = useState(0)
+  const [tickPaused, setTickPaused] = useState(false)
+
+  // Rotate the latest headlines in the top bar; hold while hovered or focused.
+  useEffect(() => {
+    if (tickPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = window.setTimeout(() => setTick((t) => (t + 1) % latest.length), 5000)
+    return () => window.clearTimeout(id)
+  }, [tick, tickPaused])
 
   // Close menus after navigating and on Escape.
   useEffect(() => {
@@ -61,6 +72,18 @@ export default function Header() {
       </a>
       <div className="topbar">
         <div className="wrap">
+          <div
+            className="tb-news"
+            onMouseEnter={() => setTickPaused(true)}
+            onMouseLeave={() => setTickPaused(false)}
+            onFocus={() => setTickPaused(true)}
+            onBlur={() => setTickPaused(false)}
+          >
+            <span className="tb-label">Latest</span>
+            <Link key={tick} href="/news" className="tb-item">
+              {latest[tick].title}
+            </Link>
+          </div>
           <ul>
             <li>
               <a href="mailto:contact@curajif.in">contact@curajif.in</a>
@@ -68,16 +91,9 @@ export default function Header() {
             <li>
               <a href="tel:+918890632934">+91 88906 32934</a>
             </li>
-          </ul>
-          <ul>
             <li>
               <a href="https://www.curaj.ac.in/" target="_blank" rel="noopener noreferrer">
                 Central University of Rajasthan &#8599;
-              </a>
-            </li>
-            <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                Instagram
               </a>
             </li>
           </ul>

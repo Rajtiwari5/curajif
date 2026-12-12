@@ -1,11 +1,22 @@
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
+import TeamDirectory from "@/components/team-directory"
 import { Shell, SectionHead, PersonCard, CtaBand } from "@/components/site-ui"
 import { leadership } from "@/lib/updates"
 import { teamMembers } from "@/lib/team"
 
 export const metadata = { title: "Our Team" }
+
+/** Card shows the department only; the full bio, expertise and email open in the profile dialog. */
+const toPerson = (m: (typeof teamMembers)[number], role: string) => ({
+  name: m.name,
+  role,
+  bio: m.bio,
+  image: m.image,
+  tags: m.expertise,
+  email: m.social?.email,
+})
 
 export default function TeamPage() {
   const chairman = teamMembers.filter((m) => m.role === "Chairman")
@@ -48,17 +59,7 @@ export default function TeamPage() {
         <section className="sec alt">
           <div className="wrap">
             <SectionHead eyebrow="Board" title="Directors" />
-            <div className="g4">
-              {directors.map((m) => (
-                <PersonCard
-                  key={m.name}
-                  name={m.name}
-                  role={`Director · ${m.department}`}
-                  bio={m.bio}
-                  image={m.image}
-                />
-              ))}
-            </div>
+            <TeamDirectory people={directors.map((m) => toPerson(m, `Director · ${m.department}`))} />
           </div>
         </section>
 
@@ -69,11 +70,7 @@ export default function TeamPage() {
               title="Members"
               text="Faculty from across the university's schools who mentor founders in their domains."
             />
-            <div className="g4">
-              {members.map((m) => (
-                <PersonCard key={m.name} name={m.name} role={m.department} bio={m.bio} image={m.image} tags={m.expertise} />
-              ))}
-            </div>
+            <TeamDirectory people={members.map((m) => toPerson(m, m.department))} />
           </div>
         </section>
       </Shell>

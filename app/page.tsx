@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { Lightbulb, Wrench, Users, IndianRupee } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { Shell, SectionHead, Ico, Photo, StartupCard, SupporterLogos, CtaBand } from "@/components/site-ui"
+import JourneySteps from "@/components/journey-steps"
+import { Shell, SectionHead, Photo, StartupCard, SupporterLogos, CtaBand } from "@/components/site-ui"
 import { updates, formatDate, postImage } from "@/lib/updates"
 import { startups } from "@/lib/startups"
 
@@ -11,13 +11,6 @@ const stats = [
   { value: "₹7.95 Cr+", label: "Funding facilitated" },
   { value: "300+", label: "Ideas developed" },
   { value: "83%", label: "Success rate" },
-]
-
-const support = [
-  { icon: Lightbulb, title: "Pre-incubation", text: "Validate ideas through design thinking, mentoring and proposal support." },
-  { icon: Wrench, title: "Prototype development", text: "Build and test in the university's labs and research facilities." },
-  { icon: Users, title: "Mentoring network", text: "Faculty from 36 departments, industry experts and founders at every stage." },
-  { icon: IndianRupee, title: "Incubation & funding", text: "Grants, fellowships and investor access through DST, BIRAC and partners." },
 ]
 
 export default function Home() {
@@ -86,16 +79,7 @@ export default function Home() {
                 All programs &amp; services
               </Link>
             </SectionHead>
-            <div className="g4">
-              {support.map((s, i) => (
-                <article key={s.title} className="card">
-                  <Ico icon={s.icon} />
-                  <span className="num">0{i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
-              ))}
-            </div>
+            <JourneySteps />
           </div>
         </section>
 

@@ -2,7 +2,8 @@ import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
-import { Shell, SectionHead, Photo, StartupCard, CtaBand } from "@/components/site-ui"
+import StartupGrid from "@/components/startup-grid"
+import { Shell, SectionHead, Photo, CtaBand } from "@/components/site-ui"
 import { updates, formatDate, postImage } from "@/lib/updates"
 import { startups } from "@/lib/startups"
 
@@ -31,11 +32,7 @@ export default function StartupsPage() {
                 Apply for incubation
               </Link>
             </SectionHead>
-            <div className="g3">
-              {startups.map((s) => (
-                <StartupCard key={s.name} s={s} />
-              ))}
-            </div>
+            <StartupGrid startups={startups} />
           </div>
         </section>
 

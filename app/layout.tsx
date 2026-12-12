@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import "./site.css"
+import ScrollFx from "@/components/scroll-fx"
 
 export const metadata: Metadata = {
   title: {
@@ -47,7 +48,10 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
         />
       </head>
-      <body className="bg-background text-foreground">{children}</body>
+      <body className="bg-background text-foreground">
+        {children}
+        <ScrollFx />
+      </body>
     </html>
   )
 }
