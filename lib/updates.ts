@@ -40,6 +40,28 @@ export const postImage = (u: Pick<Update, "id" | "ext">) => `/instagram/${u.id}.
 
 export const updates: Update[] = [
   {
+    id: "DgpzLvTE-fG",
+    kind: "p",
+    date: "2026-12-07",
+    category: "Event",
+    title: "First meeting of CURAJ's Institution's Innovation Council",
+    summary:
+      "The 1st meeting of the Institution's Innovation Council (IIC) was held at the Central University of Rajasthan to strengthen innovation, leadership and entrepreneurship on campus, with guidance from Dr. Akhil Agrawal, Director, CURAJ Incubation Foundation.",
+    highlights: [
+      "Introduction of IIC members and institutional initiatives",
+      "Roles of the IIC, ISC and CURAJ Incubation Foundation",
+      "Introduction to ITBI and the BIRAC-supported E-YUVA Centre",
+      "Aims, objectives and strategic vision of the IIC",
+      "Planning initiatives for innovation, creativity and entrepreneurship",
+    ],
+    poster: {
+      kicker: "Institution's Innovation Council",
+      headline: "1st IIC meeting at CURAJ",
+      sub: "Together, let's innovate, incubate and inspire",
+      theme: "navy",
+    },
+  },
+  {
     id: "DgKW00bk0of",
     image: { w: 640, h: 480 },
     ext: "jpg",
@@ -349,6 +371,11 @@ export const fellowships = [
     name: "E-YUVA Fellowship",
     audience: "Undergraduate students in Life Sciences",
     seats: "5 team slots (2026 call)",
+    figures: [
+      { value: "₹7,500", label: "Quarterly stipend per student" },
+      { value: "₹2.5 L", label: "Annual research grant per team" },
+      { value: "12", label: "Months of fellowship" },
+    ],
     eligibility: "Undergraduate students in Life Sciences, applying as a team of 3–5 with a mentor. 1st and 2nd-year students are encouraged to apply.",
     perks: [
       "₹7,500 quarterly stipend per student (₹2,500/month equivalent)",
@@ -361,6 +388,11 @@ export const fellowships = [
     name: "Innovation Fellowship",
     audience: "PG, PhD & post-doctoral researchers",
     seats: "3 seats (2026 call)",
+    figures: [
+      { value: "₹50,000", label: "Monthly fellowship, PhD / post-doc" },
+      { value: "₹3–5 L", label: "Research grant per year" },
+      { value: "18", label: "Months of fellowship" },
+    ],
     eligibility: "Completed a Master's in life sciences (apply within 3 years of completion) or a PhD (within 2 years). Women are exempt from these time limits. Fellows work full-time at the centre; current PG/PhD students are not eligible.",
     perks: [
       "₹50,000/month for PhD / post-doctoral fellows",
@@ -406,4 +438,5 @@ export const milestones = [
   { year: "Sep 2026", text: "CURAJ selected as a newly established BIRAC E-YUVA Centre; SIH 2026 student teams supported." },
   { year: "Oct 2026", text: "First E-YUVA call opened; proposal-writing workshop at Microcosm-2026 and an online sensitisation session; Team Decoders placed 2nd Runner-Up at HackerWrath 3.0." },
   { year: "Nov 2026", text: "Recruited for the E-YUVA Centre; opened the prototyping & fabrication lab (3D printer, laser engraver, CNC router); Avinya Vegan Leather at ESTIC 2026; EkoNeko at the Google Startup Buildathon." },
+  { year: "Dec 2026", text: "First meeting of CURAJ's Institution's Innovation Council (IIC), bringing together the IIC, ISC, ITBI and the E-YUVA Centre." },
 ]

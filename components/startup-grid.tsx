@@ -20,7 +20,7 @@ export default function StartupGrid({ startups }: { startups: Startup[] }) {
         ))}
       </div>
       {/* key restarts the entrance animation whenever the filter changes */}
-      <div className="g3 pop" key={stage} style={{ marginTop: 24 }} aria-live="polite">
+      <div className="cells c3 pop h-gap-top" key={stage} aria-live="polite">
         {visible.map((s) => (
           <StartupCard key={s.name} s={s} />
         ))}

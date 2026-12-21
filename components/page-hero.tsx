@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Words } from "@/components/site-ui"
 
 interface PageHeroProps {
   eyebrow: string
@@ -7,32 +8,55 @@ interface PageHeroProps {
   description: string
   image?: string
   imageAlt?: string
+  /** CSS object-position for the photo, e.g. "center 30%". */
+  imagePosition?: string
+  /** Width / height of the photo frame (default 3 / 2). */
+  imageRatio?: string
   badges?: string[]
   crumbs?: { href: string; label: string }[]
+  /** Leaves room below for a panel that overlaps the band (the application forms). */
+  compact?: boolean
   children?: React.ReactNode
 }
 
-/** Shared inner-page hero: navy band with breadcrumb, headline and an optional background photo. */
+/**
+ * Inner-page header: navy band with breadcrumb and a large serif title. With a photo, the
+ * picture sits beside the title and hangs over the edge of the band into the page.
+ */
 export default function PageHero({
   eyebrow,
   title,
   highlight,
   description,
   image,
+  imageAlt = "",
+  imagePosition,
+  imageRatio,
   badges = [],
   crumbs = [],
+  compact = false,
   children,
 }: PageHeroProps) {
-  return (
-    <section className="phero">
-      {image && (
-        <div className="hero-bg" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" />
+  const count = title.split(" ").length
+  const extras = (
+    <>
+      {badges.length > 0 && (
+        <div className="tags">
+          {badges.map((b) => (
+            <span key={b} className="tag">
+              {b}
+            </span>
+          ))}
         </div>
       )}
+      {children && <div className="btns">{children}</div>}
+    </>
+  )
+
+  return (
+    <section className={`phero on-dark${image ? " has-img" : ""}${compact ? " compact" : ""}`}>
       <div className="wrap">
-        <nav aria-label="Breadcrumb">
+        <nav aria-label="Breadcrumb" className="rise" style={{ "--i": 0 } as React.CSSProperties}>
           <ol className="crumbs">
             <li>
               <Link href="/">Home</Link>
@@ -44,22 +68,43 @@ export default function PageHero({
             ))}
           </ol>
         </nav>
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>
-          {title}
-          {highlight ? ` ${highlight}` : ""}
-        </h1>
-        <p>{description}</p>
-        {badges.length > 0 && (
-          <div className="tags">
-            {badges.map((b) => (
-              <span key={b} className="tag">
-                {b}
-              </span>
-            ))}
+        <div className="phero-grid">
+          <div className="phero-copy">
+            <span className="eyebrow rise" style={{ "--i": 0 } as React.CSSProperties}>
+              {eyebrow}
+            </span>
+            <h1>
+              <Words text={title} />
+              {highlight && (
+                <>
+                  {" "}
+                  <em>
+                    <Words text={highlight} start={count} />
+                  </em>
+                </>
+              )}
+            </h1>
+            {image && (
+              <div className="rise" style={{ "--i": 2 } as React.CSSProperties}>
+                <p className="lead">{description}</p>
+                {extras}
+              </div>
+            )}
           </div>
-        )}
-        {children}
+          {image ? (
+            <div className="phero-art">
+              <figure className="media" style={imageRatio ? { aspectRatio: imageRatio } : undefined}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image} alt={imageAlt} fetchPriority="high" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
+              </figure>
+            </div>
+          ) : (
+            <div className="phero-side rise" style={{ "--i": 2 } as React.CSSProperties}>
+              <p className="lead">{description}</p>
+              {extras}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

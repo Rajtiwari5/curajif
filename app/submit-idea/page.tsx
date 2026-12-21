@@ -30,39 +30,21 @@ export default function BusinessIdeaPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
       <Header />
-      <PaperForm title="Business Ideas Submission Form">
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-semibold text-gray-700">
-              Step {currentStep} of {totalSteps}
-            </h2>
-            <div className="flex space-x-2">
-              {[1, 2, 3].map((step) => (
-                <div
-                  key={step}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                    step <= currentStep ? "bg-navy-700 text-white" : "bg-gray-200 text-gray-600"
-                  }`}
-                >
-                  {step}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div
-              className="bg-navy-700 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${(currentStep / totalSteps) * 100}%` }}
-            ></div>
-          </div>
-        </div>
+      <PaperForm title="Submit your" highlight="idea" description="Three short steps: who you are, what you are building and the support you need." crumb={{ href: "/submit-idea", label: "Submit your idea" }}>
+        <ol className="steps" aria-label={`Step ${currentStep} of ${totalSteps}`}>
+          {["Basic information", "Business details", "Requirements"].map((label, i) => (
+            <li key={label} aria-current={i + 1 === currentStep ? "step" : undefined} className={i < currentStep ? "on" : ""}>
+              <span>0{i + 1}</span> {label}
+            </li>
+          ))}
+        </ol>
 
         <form className="space-y-6">
           {currentStep === 1 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-navy-700 mb-6">Basic Information</h3>
+              <h3>Basic Information</h3>
 
               <PaperFormField label="Select University" required>
                 <PaperSelect name="university" required>
@@ -135,7 +117,7 @@ export default function BusinessIdeaPage() {
 
           {currentStep === 2 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-navy-700 mb-6">Business Details</h3>
+              <h3>Business Details</h3>
 
               <PaperFormField label="Name of Business/Idea" required>
                 <PaperInput type="text" name="business_name" required />
@@ -181,7 +163,7 @@ export default function BusinessIdeaPage() {
 
           {currentStep === 3 && (
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-navy-700 mb-6">Requirements & Submission</h3>
+              <h3>Requirements & Submission</h3>
 
               <PaperFormField label="I am looking for:">
                 <div className="space-y-3">
@@ -209,7 +191,7 @@ export default function BusinessIdeaPage() {
                 <input
                   type="file"
                   name="file_upload"
-                  className="w-full border-2 border-gray-300 p-2 focus:border-navy-700 focus:outline-none"
+                  className="pf-file"
                 />
               </PaperFormField>
 
@@ -240,7 +222,7 @@ export default function BusinessIdeaPage() {
 
           <div className="flex justify-between pt-8">
             {currentStep > 1 && (
-              <PaperButton type="button" onClick={prevStep} className="bg-gray-500 hover:bg-gray-600">
+              <PaperButton type="button" onClick={prevStep} className="btn-outline noarrow">
                 Previous
               </PaperButton>
             )}
@@ -258,6 +240,6 @@ export default function BusinessIdeaPage() {
         </form>
       </PaperForm>
       <Footer />
-    </div>
+    </>
   )
 }

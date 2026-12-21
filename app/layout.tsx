@@ -1,9 +1,21 @@
 import type { Metadata, Viewport } from "next"
+import { Fraunces, Inter } from "next/font/google"
 import "./globals.css"
 import "./site.css"
 import ScrollFx from "@/components/scroll-fx"
 
+// Self-hosted by Next. latin-ext carries the rupee sign (U+20B9).
+const display = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-fraunces",
+  display: "swap",
+})
+const text = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" })
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://curajif.in"),
   title: {
     default: "CURAJ Incubation Foundation | Central University of Rajasthan",
     template: "%s | CURAJ Incubation Foundation",
@@ -23,14 +35,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CURAJ Incubation Foundation",
     description: "Innovation | Incubation | Entrepreneurship at the Central University of Rajasthan.",
-    images: ["/admin-building.jpg"],
+    images: ["/image.jpg"],
     type: "website",
     locale: "en_IN",
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B2545",
+  themeColor: "#0b1e38",
 }
 
 export default function RootLayout({
@@ -39,16 +51,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
-        />
-      </head>
-      <body className="bg-background text-foreground">
+    <html lang="en-IN" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         {children}
         <ScrollFx />
       </body>

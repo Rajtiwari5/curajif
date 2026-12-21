@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { X, Mail } from "lucide-react"
-import { PersonCard } from "@/components/site-ui"
+import { PersonCard, initials } from "@/components/site-ui"
 
 export interface Person {
   name: string
@@ -62,9 +62,12 @@ export default function TeamDirectory({ people, columns = 4 }: { people: Person[
             <button type="button" className="profile-x" aria-label="Close profile" onClick={() => setSelected(null)}>
               <X size={18} />
             </button>
-            <div className="avatar">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {selected.image && <img src={selected.image} alt={selected.name} />}
+            <div className="profile-side">
+              <div className="avatar">
+                {initials(selected.name)}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {selected.image && <img src={selected.image} alt={selected.name} />}
+              </div>
             </div>
             <div className="profile-body">
               <span className="role">{selected.role}</span>
@@ -73,15 +76,15 @@ export default function TeamDirectory({ people, columns = 4 }: { people: Person[
               {selected.tags && selected.tags.length > 0 && (
                 <div className="tags">
                   {selected.tags.map((t) => (
-                    <span key={t} className="tag">
+                    <span key={t} className="tag sm">
                       {t}
                     </span>
                   ))}
                 </div>
               )}
               {email && (
-                <a className="btn btn-outline" href={`mailto:${email}`}>
-                  <Mail size={16} /> {email}
+                <a className="btn btn-outline sm noarrow" href={`mailto:${email}`}>
+                  <Mail size={15} /> {email}
                 </a>
               )}
             </div>

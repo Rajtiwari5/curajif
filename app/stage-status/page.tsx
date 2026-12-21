@@ -12,16 +12,14 @@ import {
 
 export default function StartupFormPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <>
       <Header />
-      <PaperForm title="CRUX - Startup Introduction Form">
-        <div className="text-center mb-8">
-          <h2 className="text-lg font-semibold text-gray-600">Powered by Rafts & Rivers</h2>
-        </div>
+      <PaperForm title="Startup introduction" highlight="form" description="CRUX: tell us about your startup, its current stage and what you expect from the incubation centre." crumb={{ href: "/stage-status", label: "Startup introduction" }}>
+        <p className="small muted h-gap">Powered by Rafts &amp; Rivers</p>
 
         <form method="POST" action="https://curajif.in/startup-details.php" className="space-y-6">
-          <div className="border-b-2 border-navy-100 pb-6 mb-8">
-            <h3 className="text-xl font-semibold text-navy-700 mb-6">Startup Introduction</h3>
+          <div className="pf-group">
+            <h3>Startup Introduction</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <PaperFormField label="Name of the Promoter/Founder" required>
@@ -106,8 +104,8 @@ export default function StartupFormPage() {
             </div>
           </div>
 
-          <div className="border-b-2 border-navy-100 pb-6 mb-8">
-            <h3 className="text-xl font-semibold text-navy-700 mb-6">Current Stage and Status</h3>
+          <div className="pf-group">
+            <h3>Current Stage and Status</h3>
 
             <PaperFormField label="About the Business/Startups (product/service, customers, cost, technology, demand and supply, area of operation)">
               <PaperTextarea name="business_details" rows={4} />
@@ -207,6 +205,6 @@ export default function StartupFormPage() {
         </form>
       </PaperForm>
       <Footer />
-    </div>
+    </>
   )
 }

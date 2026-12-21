@@ -7,10 +7,13 @@ import { Shell, SectionHead, Photo, CtaBand } from "@/components/site-ui"
 import { updates, formatDate, postImage } from "@/lib/updates"
 import { startups } from "@/lib/startups"
 
-export const metadata = { title: "Startups" }
+export const metadata = {
+  title: "Startups",
+  description: "Startups incubated at CURAJ Incubation Foundation across biotech, AI, security, wellness and travel.",
+}
 
 export default function StartupsPage() {
-  const milestones = updates.filter((u) => u.category === "Achievement" && u.image).slice(0, 2)
+  const wins = updates.filter((u) => u.category === "Achievement" && u.image).slice(0, 2)
 
   return (
     <>
@@ -18,50 +21,61 @@ export default function StartupsPage() {
       <Shell>
         <PageHero
           eyebrow="Our portfolio"
-          title="Startups we're proud of"
-          description="Founders who grew through CIF@CURAJ — across biotech, AI, security, wellness, travel and more."
-          image="/img6.jpg"
-          badges={["52+ startups incubated", "83% success rate", "₹7.95 Cr+ funding facilitated"]}
+          title="Startups we're"
+          highlight="proud of"
+          description="Founders who grew through CIF@CURAJ, across biotech, AI, security, wellness, travel and more."
+          image="/media/community.webp"
+          imageAlt="Young participants holding their certificates at NSSE-2024"
+          badges={["52+ startups incubated", "₹7.95 Cr+ funding facilitated"]}
           crumbs={[{ href: "/startups", label: "Startups" }]}
         />
 
         <section className="sec">
           <div className="wrap">
-            <SectionHead eyebrow="Featured companies" title="Incubated at CIF@CURAJ">
-              <Link className="btn btn-primary" href="/apply">
-                Apply for incubation
-              </Link>
-            </SectionHead>
+            <SectionHead
+              eyebrow="Featured companies"
+              title={
+                <>
+                  Incubated at <em>CIF@CURAJ</em>
+                </>
+              }
+              text="Filter by funding stage to see where each venture is today."
+            />
             <StartupGrid startups={startups} />
           </div>
         </section>
 
-        {milestones.length > 0 && (
-          <section className="sec alt">
-            <div className="wrap">
-              <SectionHead eyebrow="In the spotlight" title="Recent startup milestones">
-                <Link className="more" href="/news">
-                  All news
-                </Link>
-              </SectionHead>
-              <div className="g2">
-                {milestones.map((u) => (
-                  <Link key={u.id} className="card pad0" href="/news">
-                    <Photo src={postImage(u)} alt={u.title} />
-                    <div className="body">
-                      <div className="meta">
-                        <span className="tag">{u.category}</span>
-                        <span>{formatDate(u.date)}</span>
-                      </div>
-                      <h3>{u.title}</h3>
-                      <p>{u.summary}</p>
+        <section className="sec sand">
+          <div className="wrap">
+            <SectionHead
+              eyebrow="In the spotlight"
+              title={
+                <>
+                  Recent startup <em>milestones</em>
+                </>
+              }
+            >
+              <Link className="more" href="/news">
+                All news
+              </Link>
+            </SectionHead>
+            <div className="g2">
+              {wins.map((u) => (
+                <Link key={u.id} className="card pad0" href={`/news#${u.id}`}>
+                  <Photo src={postImage(u)} alt={u.title} />
+                  <div className="body">
+                    <div className="meta">
+                      <span className="tag sm">{u.category}</span>
+                      <time dateTime={u.date}>{formatDate(u.date)}</time>
                     </div>
-                  </Link>
-                ))}
-              </div>
+                    <h3>{u.title}</h3>
+                    <p>{u.summary}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
       </Shell>
       <CtaBand />
       <Footer />

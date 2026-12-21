@@ -4,7 +4,7 @@ export const teamMembers = [
     name: "Prof. Anand Bhalerao",
     role: "Chairman",
     department: "",
-    image: "/anand-bhalerao.jpg",
+    image: "/media/vc-portrait.webp",
     bio: "Visionary academic leader and current Vice Chancellor of Central University of Rajasthan, dedicated to solution-driven research, knowledge dissemination, and building a value-rich, community-embedded university.",
     expertise: ["Strategy", "Leadership", "Tech Startups"],
     social: {

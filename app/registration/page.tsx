@@ -4,9 +4,9 @@ import { PaperForm, PaperFormField, PaperInput, PaperSelect, PaperCheckbox, Pape
 
 export default function RegistrationPage() {
   return (
-    <div className="bg-white min-h-screen">
+    <>
       <Header />
-      <PaperForm title="Registration Form">
+      <PaperForm title="Incubatee" highlight="registration" description="For ventures that have reviewed the Incubation Agreement and are ready to join." crumb={{ href: "/registration", label: "Registration" }}>
         <form className="space-y-6">
           <div className="text-right mb-8">
             <span className="font-medium">Date: </span>
@@ -137,7 +137,7 @@ export default function RegistrationPage() {
               <input
                 type="file"
                 name="letter"
-                className="w-full border-2 border-gray-300 p-2 focus:border-navy-700 focus:outline-none"
+                className="pf-file"
                 required
               />
             </PaperFormField>
@@ -164,6 +164,6 @@ export default function RegistrationPage() {
         </form>
       </PaperForm>
       <Footer />
-    </div>
+    </>
   )
 }

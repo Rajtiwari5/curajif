@@ -18,9 +18,9 @@ export default function IncubationLetterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
       <Header />
-      <PaperForm title="Letter of Intent for Incubation Support">
+      <PaperForm title="Apply for" highlight="incubation" description="Complete this letter of intent to request pre-incubation, virtual or physical incubation support." crumb={{ href: "/apply", label: "Apply" }}>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4 text-gray-800 leading-relaxed">
             <div className="text-right mb-8">
@@ -107,6 +107,6 @@ export default function IncubationLetterPage() {
         </form>
       </PaperForm>
       <Footer />
-    </div>
+    </>
   )
 }

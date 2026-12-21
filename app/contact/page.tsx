@@ -4,7 +4,10 @@ import PageHero from "@/components/page-hero"
 import ContactForm from "@/components/contact-form"
 import { Shell, SectionHead, CtaBand } from "@/components/site-ui"
 
-export const metadata = { title: "Contact" }
+export const metadata = {
+  title: "Contact",
+  description: "Email, phone, address and directions for CURAJ Incubation Foundation at Kishangarh, Ajmer.",
+}
 
 const MAP_URL = "https://www.google.com/maps/search/Central+University+of+Rajasthan+Bandarsindri"
 
@@ -34,9 +37,11 @@ export default function ContactPage() {
       <Shell>
         <PageHero
           eyebrow="Contact"
-          title="Let's talk about your idea"
-          description="Questions about incubation, fellowships, events or partnerships — our team will get back to you."
-          image="/img6.jpg"
+          title="Let's talk about"
+          highlight="your idea"
+          description="Questions about incubation, fellowships, events or partnerships: our team will get back to you."
+          image="/media/campus.webp"
+          imageAlt="The administrative building on the CURAJ campus"
           crumbs={[{ href: "/contact", label: "Contact" }]}
         />
 
@@ -44,7 +49,9 @@ export default function ContactPage() {
           <div className="wrap split wide top">
             <div>
               <span className="eyebrow">Send us a message</span>
-              <h2 style={{ marginBottom: 24 }}>We&apos;ll get back to you as soon as possible</h2>
+              <h2 className="h-gap">
+                How can we <em>help?</em>
+              </h2>
               <ContactForm />
             </div>
             <div className="info">
@@ -71,7 +78,7 @@ export default function ContactPage() {
                   <br />
                   Ajmer, Rajasthan 305817
                 </p>
-                <p style={{ marginTop: 8 }}>
+                <p className="dir">
                   <a href={MAP_URL} target="_blank" rel="noopener noreferrer">
                     Get directions &#8599;
                   </a>
@@ -92,14 +99,18 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="sec alt">
+        <section className="sec sand">
           <div className="wrap">
             <SectionHead
               eyebrow="Find us"
-              title="Getting to the campus"
+              title={
+                <>
+                  Getting to the <em>campus</em>
+                </>
+              }
               text="CURAJ Incubation Foundation is accessible by road, rail and air. 24-hour bus services run from Jaipur and Ajmer."
             />
-            <div className="g3">
+            <div className="cells c3">
               <article className="card">
                 <h3>By car</h3>
                 <p>

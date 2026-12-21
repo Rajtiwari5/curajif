@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { updates, formatDate, igLink, type UpdateCategory } from "@/lib/updates"
-import { Checks } from "@/components/site-ui"
+import { Checks, Thumb } from "@/components/site-ui"
 
 const categories: ("All" | UpdateCategory)[] = [
   "All",
@@ -30,10 +30,21 @@ export default function NewsList() {
 
   return (
     <>
-      <div className="head">
+      <div className="head solo">
         <div>
           <span className="eyebrow">Newsroom</span>
-          <h2>All updates</h2>
+          <h2>
+            All <em>updates</em>
+          </h2>
+        </div>
+      </div>
+      <div className="filterbar">
+        <div className="filters" role="group" aria-label="Filter by category">
+          {categories.map((c) => (
+            <button key={c} type="button" aria-pressed={c === category} onClick={() => setCategory(c)}>
+              {c}
+            </button>
+          ))}
         </div>
         <input
           className="search"
@@ -44,22 +55,15 @@ export default function NewsList() {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
-      <div className="filters" role="group" aria-label="Filter by category">
-        {categories.map((c) => (
-          <button key={c} type="button" aria-pressed={c === category} onClick={() => setCategory(c)}>
-            {c}
-          </button>
-        ))}
-      </div>
-      <p className="small muted" aria-live="polite" style={{ margin: "14px 0 6px" }}>
+      <p className="small muted nlist-count" aria-live="polite">
         {visible.length} {visible.length === 1 ? "update" : "updates"}
       </p>
       <ul className="nlist">
         {visible.map((u) => (
-          <li key={u.id}>
+          <li key={u.id} id={u.id}>
             <time dateTime={u.date}>{formatDate(u.date)}</time>
             <div>
-              <span className="tag">{u.category}</span>
+              <span className="tag sm">{u.category}</span>
               <h3>{u.title}</h3>
               <p>{u.summary}</p>
               {u.highlights && <Checks items={u.highlights} />}
@@ -67,9 +71,11 @@ export default function NewsList() {
                 View on Instagram
               </a>
             </div>
+            <Thumb u={u} mini />
           </li>
         ))}
       </ul>
+      {visible.length === 0 && <p className="empty">No updates match your search. Try another word or category.</p>}
     </>
   )
 }

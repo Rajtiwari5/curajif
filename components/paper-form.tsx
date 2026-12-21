@@ -1,40 +1,43 @@
 import type React from "react"
 import type { ReactNode } from "react"
+import PageHero from "@/components/page-hero"
 
 interface PaperFormProps {
   children: ReactNode
-  title?: string
+  title: string
+  highlight?: string
+  description: string
+  crumb: { href: string; label: string }
 }
 
-export function PaperForm({ children, title }: PaperFormProps) {
+/** Application form set on the foundation's letterhead, overlapping the page header. */
+export function PaperForm({ children, title, highlight, description, crumb }: PaperFormProps) {
   return (
-    <div className="min-h-screen bg-gray-100 py-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white shadow-lg border border-gray-200 min-h-[11in] p-12 relative">
-          {/* Paper texture overlay */}
-          <div className="absolute inset-0 opacity-5 pointer-events-none">
-            <div className="w-full h-full bg-gradient-to-br from-navy-50 to-transparent"></div>
-          </div>
-
-          {/* Red margin line */}
-          <div className="absolute left-16 top-0 bottom-0 w-px bg-red-300 opacity-60"></div>
-
-          {/* Hole punches */}
-          <div className="absolute left-6 top-20 w-4 h-4 bg-gray-100 rounded-full border border-gray-300"></div>
-          <div className="absolute left-6 top-40 w-4 h-4 bg-gray-100 rounded-full border border-gray-300"></div>
-          <div className="absolute left-6 top-60 w-4 h-4 bg-gray-100 rounded-full border border-gray-300"></div>
-
-          <div className="relative z-10 ml-8">
-            {title && (
-              <div className="text-center mb-8 pb-4 border-b-2 border-navy-700">
-                <h1 className="text-2xl font-bold text-gray-800 tracking-wide">{title}</h1>
+    <main id="main">
+      <PageHero compact eyebrow="Get started" title={title} highlight={highlight} description={description} crumbs={[crumb]} />
+      <section className="doc-sec">
+        <div className="wrap">
+          <div className="doc">
+            <div className="doc-head">
+              <div className="doc-brand">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/CIF Logo Final.png" alt="" />
+                <div>
+                  <b>CURAJ Incubation Foundation</b>
+                  <span>Central University of Rajasthan</span>
+                </div>
               </div>
-            )}
-            {children}
+              <address>
+                Bandarsindri, Tehsil Kishangarh
+                <br />
+                Ajmer, Rajasthan 305817
+              </address>
+            </div>
+            <div className="doc-body">{children}</div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
 
@@ -50,11 +53,11 @@ export function PaperFormField({
   className?: string
 }) {
   return (
-    <div className={`mb-6 ${className}`}>
+    <div className={`pf-field ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label>
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span aria-hidden="true"> *</span>}
         </label>
       )}
       {children}
@@ -63,70 +66,44 @@ export function PaperFormField({
 }
 
 export function PaperInput({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <input
-      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-navy-800 placeholder-gray-500 focus:border-navy-700 focus:outline-none focus:ring-0 ${className}`}
-      {...props}
-    />
-  )
+  return <input aria-label={props.placeholder} className={`pf-input ${className}`} {...props} />
 }
 
 export function PaperTextarea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return (
-    <textarea
-      className={`w-full border-2 border-gray-300 bg-transparent px-3 py-2 text-navy-800 placeholder-gray-500 focus:border-navy-700 focus:outline-none focus:ring-0 resize-none ${className}`}
-      {...props}
-    />
-  )
+  return <textarea className={`pf-input ${className}`} {...props} />
 }
 
 export function PaperSelect({ className = "", children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select
-      className={`w-full border-0 border-b-2 border-gray-300 bg-transparent px-1 py-2 text-navy-800 focus:border-navy-700 focus:outline-none focus:ring-0 ${className}`}
-      {...props}
-    >
+    <select className={`pf-input ${className}`} {...props}>
       {children}
     </select>
   )
 }
 
-export function PaperCheckbox({
-  label,
-  className = "",
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) {
+type ChoiceProps = React.InputHTMLAttributes<HTMLInputElement> & { label?: string }
+
+export function PaperCheckbox({ label, className = "", ...props }: ChoiceProps) {
   return (
-    <label className={`flex items-center space-x-2 text-sm text-gray-700 ${className}`}>
-      <input
-        type="checkbox"
-        className="w-4 h-4 border-2 border-gray-300 rounded focus:ring-navy-600 focus:ring-2"
-        {...props}
-      />
+    <label className={`pf-choice ${className}`}>
+      <input type="checkbox" {...props} />
       {label && <span>{label}</span>}
     </label>
   )
 }
 
-export function PaperRadio({
-  label,
-  className = "",
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) {
+export function PaperRadio({ label, className = "", ...props }: ChoiceProps) {
   return (
-    <label className={`flex items-center space-x-2 text-sm text-gray-700 ${className}`}>
-      <input type="radio" className="w-4 h-4 border-2 border-gray-300 focus:ring-navy-600 focus:ring-2" {...props} />
+    <label className={`pf-choice ${className}`}>
+      <input type="radio" {...props} />
       {label && <span>{label}</span>}
     </label>
   )
 }
 
-export function PaperButton({ className = "", children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function PaperButton({ className = "btn-primary", children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
-      className={`bg-navy-700 text-white px-8 py-3 font-medium tracking-wide hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 transition-colors ${className}`}
-      {...props}
-    >
+    <button className={`btn ${className}`} {...props}>
       {children}
     </button>
   )

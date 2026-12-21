@@ -2,10 +2,14 @@ import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
-import { Shell, SectionHead, Photo, CtaBand } from "@/components/site-ui"
+import { Shell, SectionHead, Photo, Leaders, CtaBand } from "@/components/site-ui"
 import { milestones } from "@/lib/updates"
 
-export const metadata = { title: "About Us" }
+export const metadata = {
+  title: "About Us",
+  description:
+    "The story, objectives and milestones of CURAJ Incubation Foundation, the Section 8 incubator of the Central University of Rajasthan.",
+}
 
 const objectives = [
   {
@@ -50,11 +54,13 @@ export default function AboutPage() {
       <Header />
       <Shell>
         <PageHero
-          eyebrow="About CIF@CURAJ"
+          eyebrow="About the foundation"
           title="Nurturing innovators at the"
           highlight="Central University of Rajasthan"
           description="A Section 8 incubation foundation helping students, faculty and grassroots innovators turn ideas into prototypes and ventures."
-          image="/admin-building.jpg"
+          image="/media/nsse-wide.webp"
+          imageAlt="The decorated stage at NSSE-2024, the National Symposium on Startup and Entrepreneurship, at CURAJ"
+          imageRatio="4 / 3"
           badges={["DST–NIDHI supported", "BIRAC E-YUVA Centre", "Est. 2022"]}
           crumbs={[{ href: "/about", label: "About" }]}
         />
@@ -63,9 +69,11 @@ export default function AboutPage() {
           <div className="wrap split top">
             <div className="prose">
               <span className="eyebrow">Our story</span>
-              <h2>Set up to identify, encourage and foster entrepreneurial talent</h2>
-              <p>
-                CIF@CURAJ was set up under the guidance of the Hon&rsquo;ble Vice Chancellor with the aim of
+              <h2>
+                Set up to identify, encourage and foster <em>entrepreneurial talent</em>
+              </h2>
+              <p className="lead">
+                CIF@CURAJ was set up under the guidance of the Hon&rsquo;ble Vice-Chancellor with the aim of
                 identifying, encouraging and fostering entrepreneurial talent within the university as well as the
                 surrounding areas.
               </p>
@@ -82,30 +90,34 @@ export default function AboutPage() {
                 fabrication lab, a biotechnology lab and incubation spaces for budding startups.
               </p>
             </div>
-            <div>
-              <Photo src="/img13.jpeg" alt="Innovation event at the CURAJ auditorium" />
-              <div className="g2" style={{ marginTop: 24, gap: 16 }}>
-                <div className="card" style={{ padding: 18 }}>
-                  <h3 style={{ fontSize: "1rem" }}>DST–NIDHI supported</h3>
-                  <p className="small">
-                    Part of the Department of Science &amp; Technology&apos;s NIDHI incubation ecosystem.
-                  </p>
+            <div className="stack">
+              <Photo src="/media/session.webp" alt="Students at an innovation session in the CURAJ auditorium" className="wide" />
+              <div className="cells c2">
+                <div className="card">
+                  <h3>DST–NIDHI supported</h3>
+                  <p>Part of the Department of Science &amp; Technology&apos;s NIDHI incubation ecosystem.</p>
                 </div>
-                <div className="card" style={{ padding: 18 }}>
-                  <h3 style={{ fontSize: "1rem" }}>VIBRANT programme</h3>
-                  <p className="small">
-                    Regional outreach through Design Thinking Workshops and sensitisation sessions.
-                  </p>
+                <div className="card">
+                  <h3>VIBRANT programme</h3>
+                  <p>Regional outreach through Design Thinking Workshops and sensitisation sessions.</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="sec alt">
+        <section className="sec sand">
           <div className="wrap">
-            <SectionHead eyebrow="Core objectives" title="Building a strong innovation ecosystem at CURAJ" />
-            <div className="g3">
+            <SectionHead
+              eyebrow="Core objectives"
+              title={
+                <>
+                  Building a strong innovation ecosystem at <em>CURAJ</em>
+                </>
+              }
+              text="Five commitments guide every program, workshop and incubation decision at the foundation."
+            />
+            <div className="cells c3">
               {objectives.map((o, i) => (
                 <article key={o.title} className="card">
                   <span className="num">0{i + 1}</span>
@@ -113,6 +125,11 @@ export default function AboutPage() {
                   <p>{o.text}</p>
                 </article>
               ))}
+              <Photo
+                src="/media/community.webp"
+                alt="Young participants holding their certificates at NSSE-2024"
+                className="cell-photo"
+              />
             </div>
           </div>
         </section>
@@ -121,7 +138,9 @@ export default function AboutPage() {
           <div className="wrap split top">
             <div>
               <span className="eyebrow">Our journey</span>
-              <h2 style={{ marginBottom: 28 }}>From campus sessions to a national-scheme incubator</h2>
+              <h2 className="h-gap">
+                From campus sessions to a <em>national-scheme</em> incubator
+              </h2>
               <ol className="tl">
                 {milestones.map((m) => (
                   <li key={m.year}>
@@ -131,9 +150,11 @@ export default function AboutPage() {
                 ))}
               </ol>
             </div>
-            <div>
+            <div className="sticky">
               <span className="eyebrow">Impact in numbers</span>
-              <h2 style={{ marginBottom: 28 }}>What the foundation has delivered</h2>
+              <h2 className="h-gap">
+                What the foundation has <em>delivered</em>
+              </h2>
               <div className="stats two">
                 {impact.map((s) => (
                   <div key={s.label}>
@@ -146,18 +167,41 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="sec alt">
+        <section className="sec sand">
+          <div className="wrap">
+            <SectionHead
+              eyebrow="Leadership"
+              title={
+                <>
+                  Guided by the university&apos;s <em>leadership</em>
+                </>
+              }
+              text="The foundation is chaired by the Vice-Chancellor of the Central University of Rajasthan."
+            >
+              <Link className="more" href="/team">
+                Meet the full team
+              </Link>
+            </SectionHead>
+            <Leaders />
+          </div>
+        </section>
+
+        <section className="sec on-dark band">
           <div className="wrap">
             <SectionHead
               eyebrow="The university"
-              title="Central University of Rajasthan"
+              title={
+                <>
+                  Central University of <em>Rajasthan</em>
+                </>
+              }
               text="Established in 2009 by an Act of Parliament on the Jaipur–Ajmer highway at Kishangarh, Ajmer."
             >
-              <Link className="more" href="/team">
-                Meet our team
-              </Link>
+              <a className="more" href="https://www.curaj.ac.in/" target="_blank" rel="noopener noreferrer">
+                Visit curaj.ac.in
+              </a>
             </SectionHead>
-            <div className="stats">
+            <div className="stats boxed">
               {university.map((s) => (
                 <div key={s.label}>
                   <b>{s.value}</b>

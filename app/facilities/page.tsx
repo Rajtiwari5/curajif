@@ -5,7 +5,10 @@ import Footer from "@/components/footer"
 import PageHero from "@/components/page-hero"
 import { Shell, SectionHead, Checks, Ico, Photo, CtaBand } from "@/components/site-ui"
 
-export const metadata = { title: "Facilities" }
+export const metadata = {
+  title: "Facilities",
+  description: "Fabrication lab, biotechnology lab, co-working space and meeting rooms at CURAJ Incubation Foundation.",
+}
 
 const spaces = [
   {
@@ -53,9 +56,11 @@ export default function FacilitiesPage() {
       <Shell>
         <PageHero
           eyebrow="Facilities"
-          title="Labs, workspace and support to build what's next"
+          title="Labs, workspace and support to build"
+          highlight="what's next"
           description="Prototype development, biotech research space and incubation desks on the CURAJ campus at Kishangarh, Ajmer."
-          image="/admin-building.jpg"
+          image="/media/cowork.webp"
+          imageAlt="Co-working desks at CURAJ Incubation Foundation"
           badges={["Prototype development", "Biotechnology lab", "Incubation spaces"]}
           crumbs={[
             { href: "/about", label: "About" },
@@ -67,12 +72,14 @@ export default function FacilitiesPage() {
           <div className="wrap split">
             <div className="prose">
               <span className="eyebrow">BIRAC-supported</span>
-              <h2>The E-YUVA Centre at CURAJ</h2>
-              <p>
-                In 2026 CURAJ was selected as a newly established BIRAC E-YUVA Centre. It promotes research,
-                innovation and startup development in life sciences and biotechnology — hosting fellows, mentoring
-                sessions and proposal-writing workshops.
+              <h2>
+                The E-YUVA Centre at <em>CURAJ</em>
+              </h2>
+              <p className="lead">
+                In 2026 CURAJ was selected as a newly established BIRAC E-YUVA Centre. It promotes research, innovation
+                and startup development in life sciences and biotechnology.
               </p>
+              <p>The centre hosts fellows, mentoring sessions and proposal-writing workshops, alongside:</p>
               <Checks
                 items={[
                   "Biotechnology lab for E-YUVA and Innovation fellows",
@@ -80,20 +87,30 @@ export default function FacilitiesPage() {
                   "Desks and meeting rooms for budding startups",
                 ]}
               />
-              <p>
-                <Link className="more" href="/e-yuva">
-                  Explore the E-YUVA Centre
-                </Link>
-              </p>
+              <Link className="more" href="/e-yuva">
+                Explore the E-YUVA Centre
+              </Link>
             </div>
-            <Photo src="/instagram/DfoZUWPRuUp.jpg" alt="Prototyping and fabrication facilities at CIF@CURAJ" className="sq narrow" />
+            <Photo
+              src="/instagram/DfoZUWPRuUp.jpg"
+              alt="Prototyping and fabrication facilities at CIF@CURAJ: 3D printer, laser engraver and CNC router"
+              className="tall narrow"
+            />
           </div>
         </section>
 
-        <section className="sec alt">
+        <section className="sec sand">
           <div className="wrap">
-            <SectionHead eyebrow="Our spaces" title="Explore the facilities" text="From collaborative workspace to specialised labs." />
-            <div className="g3">
+            <SectionHead
+              eyebrow="Our spaces"
+              title={
+                <>
+                  Explore the <em>facilities</em>
+                </>
+              }
+              text="From collaborative workspace to specialised labs, everything a young venture needs on one campus."
+            />
+            <div className="cells c3">
               {spaces.map((s) => (
                 <article key={s.title} className="card">
                   <Ico icon={s.icon} />
@@ -110,16 +127,19 @@ export default function FacilitiesPage() {
           <div className="wrap split top">
             <div className="prose">
               <span className="eyebrow">Visit us</span>
-              <h2>See the facilities in person</h2>
+              <h2>
+                See the facilities <em>in person</em>
+              </h2>
               <p>
                 Schedule a guided tour with our team to see the labs and workspace and ask questions. Group visits for
                 organisations, universities and investor groups are available by appointment.
               </p>
               <div className="btns">
-                <Link className="btn btn-navy" href="/contact">
+                <Link className="btn btn-primary" href="/contact">
                   Schedule a visit
                 </Link>
               </div>
+              <Photo src="/media/office.webp" alt="The CIF@CURAJ office on campus" className="wide" />
             </div>
             <div className="info">
               <div>

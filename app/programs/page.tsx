@@ -6,7 +6,10 @@ import PageHero from "@/components/page-hero"
 import { Shell, SectionHead, Checks, Ico, Fellowships, CtaBand } from "@/components/site-ui"
 import { updates, formatDate } from "@/lib/updates"
 
-export const metadata = { title: "Programs" }
+export const metadata = {
+  title: "Programs",
+  description: "Incubation tracks, mentorship, funding support, fellowships and workshops at CURAJ Incubation Foundation.",
+}
 
 const programs = [
   {
@@ -28,7 +31,7 @@ const programs = [
     slug: "funding",
     icon: IndianRupee,
     title: "Funding Support",
-    text: "Navigate grants, fellowships, angel investors and venture capital — including DST and BIRAC schemes.",
+    text: "Navigate grants, fellowships, angel investors and venture capital, including DST and BIRAC schemes.",
     features: ["Grant applications", "Investor introductions", "Pitch preparation"],
   },
   {
@@ -63,32 +66,41 @@ export default function ProgramsPage() {
       <Shell>
         <PageHero
           eyebrow="Programs"
-          title="Every stage of the journey, supported"
-          description="Incubation tracks, mentorship, funding support, fellowships and hands-on workshops — from first idea to funded startup."
-          image="/img14.jpg"
+          title="Every stage of the journey,"
+          highlight="supported"
+          description="Incubation tracks, mentorship, funding support, fellowships and hands-on workshops, from first idea to funded startup."
+          image="/media/expo.webp"
+          imageAlt="Founders presenting at a startup expo at CURAJ"
           badges={["Accelerator", "E-YUVA fellowships", "Design Thinking Workshops", "Hackathons"]}
           crumbs={[{ href: "/programs", label: "Programs" }]}
         />
 
         <section className="sec">
           <div className="wrap">
-            <SectionHead eyebrow="Programs & services" title="Choose the track that fits where you are today">
+            <SectionHead
+              eyebrow="Programs & services"
+              title={
+                <>
+                  Choose the track that fits <em>where you are</em>
+                </>
+              }
+              text="Six ways to work with the foundation. Each program page explains the format, duration and what you get."
+            >
               <Link className="btn btn-primary" href="/apply">
                 Apply for incubation
               </Link>
             </SectionHead>
-            <div className="g3">
+            <div className="cells c3">
               {programs.map((p) => (
                 <Link key={p.slug} className="card" href={`/programs/${p.slug}`}>
-                  <Ico icon={p.icon} />
-                  {p.flagship && (
-                    <span className="tag amber" style={{ alignSelf: "flex-start" }}>
-                      Flagship
-                    </span>
-                  )}
+                  <div className="card-top">
+                    <Ico icon={p.icon} />
+                    {p.flagship && <span className="tag sm amber">Flagship</span>}
+                  </div>
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                   <Checks items={p.features} />
+                  <span className="spacer" />
                   <span className="more">Explore program</span>
                 </Link>
               ))}
@@ -96,11 +108,15 @@ export default function ProgramsPage() {
           </div>
         </section>
 
-        <section className="sec alt">
+        <section className="sec sand">
           <div className="wrap">
             <SectionHead
               eyebrow="Fellowships · with BIRAC & DBT"
-              title="E-YUVA & Innovation Fellowships"
+              title={
+                <>
+                  E-YUVA &amp; Innovation <em>Fellowships</em>
+                </>
+              }
               text="Paid research fellowships at CURAJ's E-YUVA Centre for students and researchers turning ideas into translational research."
             >
               <Link className="more" href="/e-yuva">
@@ -113,21 +129,30 @@ export default function ProgramsPage() {
 
         <section className="sec">
           <div className="wrap">
-            <SectionHead eyebrow="Workshops & competitions" title="Recent sessions and wins">
+            <SectionHead
+              eyebrow="Workshops & competitions"
+              title={
+                <>
+                  Recent sessions and <em>wins</em>
+                </>
+              }
+            >
               <Link className="more" href="/news">
                 All news
               </Link>
             </SectionHead>
-            <div className="g3">
+            <div className="cells c3">
               {recent.map((u) => (
-                <article key={u.id} className="card">
+                <Link key={u.id} className="card" href={`/news#${u.id}`}>
                   <div className="meta">
-                    <span className="tag">{u.category}</span>
-                    <span>{formatDate(u.date)}</span>
+                    <span className="tag sm">{u.category}</span>
+                    <time dateTime={u.date}>{formatDate(u.date)}</time>
                   </div>
                   <h3>{u.title}</h3>
                   <p>{u.summary}</p>
-                </article>
+                  <span className="spacer" />
+                  <span className="more">Read the update</span>
+                </Link>
               ))}
             </div>
           </div>
