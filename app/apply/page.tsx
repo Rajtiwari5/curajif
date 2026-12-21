@@ -1,27 +1,18 @@
 "use client"
 
-import type React from "react"
-
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { PaperForm, PaperInput, PaperButton } from "@/components/paper-form"
+import SiteForm from "@/components/site-form"
+import { PaperForm, PaperFormField, PaperInput, PaperButton } from "@/components/paper-form"
 
 export default function IncubationLetterPage() {
-  const sendEmail = () => {
-    console.log("submit")
-  }
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    sendEmail()
-    e.currentTarget.reset()
-  }
-
   return (
     <>
       <Header />
       <PaperForm title="Apply for" highlight="incubation" description="Complete this letter of intent to request pre-incubation, virtual or physical incubation support." crumb={{ href: "/apply", label: "Apply" }}>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <SiteForm form="apply" className="space-y-6" success="Thank you. We have received your letter of intent and will get back to you by email.">
+          {(sending) => (
+            <>
           <div className="space-y-4 text-gray-800 leading-relaxed">
             <div className="text-right mb-8">
               <span className="font-medium">Date: </span>
@@ -45,21 +36,21 @@ export default function IncubationLetterPage() {
 
             <div className="space-y-4">
               <p className="leading-relaxed">
-                I, <PaperInput type="text" name="namee" className="inline-block w-48 mx-1" placeholder="Your Name" />
+                I, <PaperInput type="text" name="name" required className="inline-block w-48 mx-1" placeholder="Your Name" />
                 am writing to express my intent to receive
               </p>
 
               <div className="flex flex-wrap gap-6 my-4">
                 <label className="flex items-center space-x-2">
-                  <input type="checkbox" name="pre" className="w-4 h-4" />
+                  <input type="checkbox" name="pre_incubation" className="w-4 h-4" />
                   <span>Pre-incubation</span>
                 </label>
                 <label className="flex items-center space-x-2">
-                  <input type="checkbox" name="virtual" className="w-4 h-4" />
+                  <input type="checkbox" name="virtual_incubation" className="w-4 h-4" />
                   <span>Virtual incubation</span>
                 </label>
                 <label className="flex items-center space-x-2">
-                  <input type="checkbox" name="physical" className="w-4 h-4" />
+                  <input type="checkbox" name="physical_incubation" className="w-4 h-4" />
                   <span>Physical incubation</span>
                 </label>
               </div>
@@ -67,9 +58,9 @@ export default function IncubationLetterPage() {
               <p className="leading-relaxed">
                 services from CURAJ Incubation Foundation (CURAJIF) in my current role as
                 <PaperInput type="text" name="role" placeholder="Designation" className="inline-block w-32 mx-1" />
-                of <PaperInput type="text" name="vari" placeholder="Company name" className="inline-block w-48 mx-1" />
+                of <PaperInput type="text" name="company" placeholder="Company name" className="inline-block w-48 mx-1" />
                 if incorporated in{" "}
-                <PaperInput type="text" name="var2" placeholder="Year & Date" className="inline-block w-32 mx-1" />
+                <PaperInput type="text" name="incorporated_in" placeholder="Year & Date" className="inline-block w-32 mx-1" />
                 (Please state the year of incorporation).
               </p>
 
@@ -77,7 +68,7 @@ export default function IncubationLetterPage() {
                 I'd like to opt for{" "}
                 <PaperInput
                   type="text"
-                  name="service"
+                  name="incubation_program"
                   className="inline-block w-64 mx-1"
                   placeholder="Incubation program name"
                 />
@@ -95,16 +86,27 @@ export default function IncubationLetterPage() {
               <div className="mt-8">
                 <p>
                   Sincerely,{" "}
-                  <PaperInput type="text" name="since" className="inline-block w-48 ml-2" placeholder="Your Name" />
+                  <PaperInput type="text" name="signed_by" className="inline-block w-48 ml-2" placeholder="Your Name" />
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="text-center pt-8">
-            <PaperButton type="submit">Submit Letter</PaperButton>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+            <PaperFormField label="Email" required>
+              <PaperInput type="email" name="email" placeholder="Where we should reply" autoComplete="email" required />
+            </PaperFormField>
+            <PaperFormField label="Phone number" required>
+              <PaperInput type="tel" name="phone_number" placeholder="Phone number" autoComplete="tel" required />
+            </PaperFormField>
           </div>
-        </form>
+
+          <div className="text-center pt-8">
+            <PaperButton type="submit" disabled={sending}>{sending ? "Sending…" : "Submit letter"}</PaperButton>
+          </div>
+            </>
+          )}
+        </SiteForm>
       </PaperForm>
       <Footer />
     </>

@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import SiteForm from "@/components/site-form"
 import {
   PaperForm,
   PaperFormField,
@@ -17,16 +18,28 @@ export default function BusinessIdeaPage() {
   const [currentStep, setCurrentStep] = useState(1)
   const totalSteps = 3
 
-  const nextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
-    }
+  const steps = useRef<(HTMLFieldSetElement | null)[]>([])
+
+  /** Show the browser's own messages for the step on screen. */
+  const stepIsValid = () => {
+    const field = [...(steps.current[currentStep - 1]?.elements ?? [])].find(
+      (el) => !(el as HTMLInputElement).checkValidity(),
+    )
+    ;(field as HTMLInputElement | undefined)?.reportValidity()
+    return !field
   }
 
-  const prevStep = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1)
-    }
+  const goTo = (step: number) => {
+    setCurrentStep(step)
+    document.querySelector(".steps")?.scrollIntoView({ block: "center" })
+  }
+
+  /** Enter or the main button moves on until the last step, then sends. */
+  const beforeSend = () => {
+    if (!stepIsValid()) return false
+    if (currentStep === totalSteps) return true
+    goTo(currentStep + 1)
+    return false
   }
 
   return (
@@ -41,9 +54,16 @@ export default function BusinessIdeaPage() {
           ))}
         </ol>
 
-        <form className="space-y-6">
-          {currentStep === 1 && (
-            <div className="space-y-6">
+        <SiteForm
+          form="idea"
+          noValidate
+          className="space-y-6"
+          beforeSend={beforeSend}
+          success="Thank you. We have received your idea and will get back to you by email."
+        >
+          {(sending) => (
+            <>
+          <fieldset ref={(el) => void (steps.current[0] = el)} hidden={currentStep !== 1} className="space-y-6">
               <h3>Basic Information</h3>
 
               <PaperFormField label="Select University" required>
@@ -112,11 +132,9 @@ export default function BusinessIdeaPage() {
                   <option value="Others">Others</option>
                 </PaperSelect>
               </PaperFormField>
-            </div>
-          )}
+            </fieldset>
 
-          {currentStep === 2 && (
-            <div className="space-y-6">
+          <fieldset ref={(el) => void (steps.current[1] = el)} hidden={currentStep !== 2} className="space-y-6">
               <h3>Business Details</h3>
 
               <PaperFormField label="Name of Business/Idea" required>
@@ -158,11 +176,9 @@ export default function BusinessIdeaPage() {
                   <option value="Global">Global</option>
                 </PaperSelect>
               </PaperFormField>
-            </div>
-          )}
+            </fieldset>
 
-          {currentStep === 3 && (
-            <div className="space-y-6">
+          <fieldset ref={(el) => void (steps.current[2] = el)} hidden={currentStep !== 3} className="space-y-6">
               <h3>Requirements & Submission</h3>
 
               <PaperFormField label="I am looking for:">
@@ -187,10 +203,10 @@ export default function BusinessIdeaPage() {
                 </div>
               </PaperFormField>
 
-              <PaperFormField label="Upload Supporting Files (Optional)">
+              <PaperFormField label="Upload a supporting file (optional, up to 4 MB)">
                 <input
                   type="file"
-                  name="file_upload"
+                  name="file_upload" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.webp"
                   className="pf-file"
                 />
               </PaperFormField>
@@ -217,27 +233,24 @@ export default function BusinessIdeaPage() {
                   <PaperCheckbox label="Find a Government Grant" name="funding[]" value="Find a Government Grant" />
                 </div>
               </PaperFormField>
-            </div>
-          )}
+            </fieldset>
 
           <div className="flex justify-between pt-8">
             {currentStep > 1 && (
-              <PaperButton type="button" onClick={prevStep} className="btn-outline noarrow">
+              <PaperButton type="button" onClick={() => goTo(currentStep - 1)} className="btn-outline noarrow">
                 Previous
               </PaperButton>
             )}
 
             <div className="ml-auto">
-              {currentStep < totalSteps ? (
-                <PaperButton type="button" onClick={nextStep}>
-                  Next Step
-                </PaperButton>
-              ) : (
-                <PaperButton type="submit">Submit Business Idea</PaperButton>
-              )}
+              <PaperButton type="submit" disabled={sending}>
+                {currentStep < totalSteps ? "Next step" : sending ? "Sending…" : "Submit business idea"}
+              </PaperButton>
             </div>
           </div>
-        </form>
+            </>
+          )}
+        </SiteForm>
       </PaperForm>
       <Footer />
     </>

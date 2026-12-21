@@ -1,5 +1,8 @@
+"use client"
+
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import SiteForm from "@/components/site-form"
 import {
   PaperForm,
   PaperFormField,
@@ -17,7 +20,9 @@ export default function StartupFormPage() {
       <PaperForm title="Startup introduction" highlight="form" description="CRUX: tell us about your startup, its current stage and what you expect from the incubation centre." crumb={{ href: "/stage-status", label: "Startup introduction" }}>
         <p className="small muted h-gap">Powered by Rafts &amp; Rivers</p>
 
-        <form method="POST" action="https://curajif.in/startup-details.php" className="space-y-6">
+        <SiteForm form="startup" className="space-y-6" success="Thank you. We have received your startup introduction and will get back to you by email.">
+          {(sending) => (
+            <>
           <div className="pf-group">
             <h3>Startup Introduction</h3>
 
@@ -200,9 +205,11 @@ export default function StartupFormPage() {
           </div>
 
           <div className="text-center pt-6">
-            <PaperButton type="submit">Submit Application</PaperButton>
+            <PaperButton type="submit" disabled={sending}>{sending ? "Sending…" : "Submit application"}</PaperButton>
           </div>
-        </form>
+            </>
+          )}
+        </SiteForm>
       </PaperForm>
       <Footer />
     </>

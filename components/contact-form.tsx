@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import SiteForm from "@/components/site-form"
 
 const inquiryTypes = [
   "Program Application",
@@ -13,24 +13,10 @@ const inquiryTypes = [
 ]
 
 export default function ContactForm() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    setIsSubmitted(true)
-  }
-
-  if (isSubmitted) {
-    return (
-      <p className="formok" role="status">
-        Thank you for reaching out. We&apos;ll get back to you as soon as possible.
-      </p>
-    )
-  }
-
   return (
-    <form className="form" onSubmit={handleSubmit}>
+    <SiteForm form="contact" className="form" success="Thank you. We have received your message and will get back to you by email.">
+      {(sending) => (
+        <>
       <div>
         <label htmlFor="firstName">First name *</label>
         <input id="firstName" name="firstName" required autoComplete="given-name" />
@@ -72,10 +58,12 @@ export default function ContactForm() {
         </label>
       </div>
       <div className="full">
-        <button className="btn btn-primary" type="submit">
-          Send message
+        <button className="btn btn-primary" type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Send message"}
         </button>
       </div>
-    </form>
+        </>
+      )}
+    </SiteForm>
   )
 }

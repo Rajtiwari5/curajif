@@ -1,5 +1,8 @@
+"use client"
+
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import SiteForm from "@/components/site-form"
 import { PaperForm, PaperFormField, PaperInput, PaperSelect, PaperCheckbox, PaperButton } from "@/components/paper-form"
 
 export default function RegistrationPage() {
@@ -7,7 +10,9 @@ export default function RegistrationPage() {
     <>
       <Header />
       <PaperForm title="Incubatee" highlight="registration" description="For ventures that have reviewed the Incubation Agreement and are ready to join." crumb={{ href: "/registration", label: "Registration" }}>
-        <form className="space-y-6">
+        <SiteForm form="registration" className="space-y-6" success="Thank you. We have received your registration and will get back to you by email.">
+          {(sending) => (
+            <>
           <div className="text-right mb-8">
             <span className="font-medium">Date: </span>
             <PaperInput type="date" name="effective_date" className="inline-block w-40 ml-2" required />
@@ -30,7 +35,7 @@ export default function RegistrationPage() {
               I, <PaperInput type="text" name="name" placeholder="Name" className="inline-block w-48 mx-1" required />,
               <PaperInput
                 type="text"
-                name="desig"
+                name="letter_designation"
                 placeholder="Designation"
                 className="inline-block w-32 mx-1"
                 required
@@ -50,13 +55,13 @@ export default function RegistrationPage() {
               I,{" "}
               <PaperInput
                 type="text"
-                name="contact_name"
+                name="program_applicant"
                 placeholder="Name"
                 className="inline-block w-48 mx-1"
                 required
               />
               , am opting for
-              <PaperSelect name="incubation" className="inline-block w-64 mx-1" required>
+              <PaperSelect name="incubation_type" className="inline-block w-64 mx-1" required>
                 <option value="">Select an option</option>
                 <option value="pre-incubation-virtual">Pre incubation virtual</option>
                 <option value="pre-incubation-physical">Pre incubation Physical</option>
@@ -109,7 +114,7 @@ export default function RegistrationPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
               <PaperFormField label="Name" required>
-                <PaperInput type="text" placeholder="Full Name" required />
+                <PaperInput type="text" name="full_name" placeholder="Full Name" required />
               </PaperFormField>
 
               <PaperFormField label="Email" required>
@@ -121,11 +126,11 @@ export default function RegistrationPage() {
               </PaperFormField>
 
               <PaperFormField label="Company Name" required>
-                <PaperInput type="text" placeholder="Company Name" required />
+                <PaperInput type="text" name="company_name" placeholder="Company Name" required />
               </PaperFormField>
 
               <PaperFormField label="Designation" required>
-                <PaperInput type="text" placeholder="Your Designation" required />
+                <PaperInput type="text" name="designation" placeholder="Your Designation" required />
               </PaperFormField>
 
               <PaperFormField label="CIN/LLPIN Number" required>
@@ -133,10 +138,10 @@ export default function RegistrationPage() {
               </PaperFormField>
             </div>
 
-            <PaperFormField label="Upload Letter Head Image" required>
+            <PaperFormField label="Upload letterhead (image or PDF, up to 4 MB)" required>
               <input
                 type="file"
-                name="letter"
+                name="letter" accept=".pdf,.jpg,.jpeg,.png,.webp"
                 className="pf-file"
                 required
               />
@@ -159,9 +164,11 @@ export default function RegistrationPage() {
           </div>
 
           <div className="text-center pt-8">
-            <PaperButton type="submit">Submit Registration</PaperButton>
+            <PaperButton type="submit" disabled={sending}>{sending ? "Sending…" : "Submit registration"}</PaperButton>
           </div>
-        </form>
+            </>
+          )}
+        </SiteForm>
       </PaperForm>
       <Footer />
     </>

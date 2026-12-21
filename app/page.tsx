@@ -48,12 +48,14 @@ export default function Home() {
               <div className="pan" data-parallax="0.06">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/media/facade-hero.webp"
-                  alt="The School of Life Sciences building at the Central University of Rajasthan"
+                  src="/media/main-building-2880.webp"
+                  srcSet="/media/main-building-1280.webp 1280w, /media/main-building-2880.webp 2880w"
+                  sizes="(max-width: 980px) 130vw, 90vw"
+                  alt="The main building and gardens of the Central University of Rajasthan under a blue sky"
                   fetchPriority="high"
                 />
               </div>
-              <figcaption>School of Life Sciences, CURAJ</figcaption>
+              <figcaption>Central University of Rajasthan</figcaption>
             </figure>
             <div className="wrap">
               <div className="hero-copy">

@@ -817,7 +817,7 @@ a:hover > .more::after {
 .hero-copy {
   width: 100%;
   min-width: 0;
-  max-width: min(600px, 46vw);
+  max-width: min(600px, 44vw);
 }
 .chip {
   display: inline-flex;
@@ -888,11 +888,11 @@ a:hover > .more::after {
 .hero-art {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 61%;
+  width: 62%;
   margin: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 16%, #000 38%);
-  mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 16%, #000 38%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.3) 14%, #000 34%);
+  mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.3) 14%, #000 34%);
 }
 .hero-art .pan {
   position: absolute;
@@ -903,14 +903,14 @@ a:hover > .more::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 52% 50%;
+  object-position: 50% 50%;
 }
 /* Keeps the white navigation readable over the sky. */
 .hero-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 21, 39, 0.82), rgba(8, 21, 39, 0.3) 17%, transparent 30%, transparent 78%, rgba(8, 21, 39, 0.6));
+  background: linear-gradient(180deg, rgba(10, 28, 52, 0.9), rgba(10, 28, 52, 0.55) 15%, transparent 32%, transparent 80%, rgba(8, 21, 39, 0.6));
 }
 .hero-art figcaption {
   position: absolute;
@@ -2443,6 +2443,35 @@ dialog.profile::backdrop {
   font-size: 0.94rem;
 }
 
+.formerr {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-left: 2px solid #b3382c;
+  background: #fbeeec;
+  color: #8c2a20;
+  font-size: 0.94rem;
+}
+.form .formerr {
+  margin-top: 0;
+}
+.formerr a {
+  text-decoration: underline;
+}
+.hp,
+.form .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+fieldset[hidden] {
+  display: none;
+}
+
 /* Letter-style application forms */
 .doc {
   position: relative;
@@ -3089,7 +3118,7 @@ textarea.pf-input {
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 7 / 5;
+    aspect-ratio: 3 / 2;
     -webkit-mask-image: none;
     mask-image: none;
   }
